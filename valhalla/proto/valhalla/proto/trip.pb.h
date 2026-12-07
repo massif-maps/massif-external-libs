@@ -222,6 +222,7 @@ enum TripLeg_Use : int {
   TripLeg_Use_kCuldesacUse = 9,
   TripLeg_Use_kLivingStreetUse = 10,
   TripLeg_Use_kServiceRoadUse = 11,
+  TripLeg_Use_kCycleStreetUse = 12,
   TripLeg_Use_kCyclewayUse = 20,
   TripLeg_Use_kMountainBikeUse = 21,
   TripLeg_Use_kSidewalkUse = 24,
@@ -233,6 +234,7 @@ enum TripLeg_Use : int {
   TripLeg_Use_kPedestrianCrossingUse = 32,
   TripLeg_Use_kElevatorUse = 33,
   TripLeg_Use_kEscalatorUse = 34,
+  TripLeg_Use_kLadderUse = 36,
   TripLeg_Use_kRestAreaUse = 30,
   TripLeg_Use_kServiceAreaUse = 31,
   TripLeg_Use_kOtherUse = 40,
@@ -3294,6 +3296,11 @@ class TripLeg_Node final :
   static const TripLeg_Node& default_instance() {
     return *internal_default_instance();
   }
+  enum HasStopImpactCase {
+    kStopImpact = 22,
+    HAS_STOP_IMPACT_NOT_SET = 0,
+  };
+
   static inline const TripLeg_Node* internal_default_instance() {
     return reinterpret_cast<const TripLeg_Node*>(
                &_TripLeg_Node_default_instance_);
@@ -3428,6 +3435,7 @@ class TripLeg_Node final :
     kTypeFieldNumber = 4,
     kForkFieldNumber = 5,
     kTrafficSignalFieldNumber = 21,
+    kStopImpactFieldNumber = 22,
   };
   // repeated .valhalla.TripLeg.IntersectingEdge intersecting_edge = 2;
   int intersecting_edge_size() const;
@@ -3623,9 +3631,28 @@ class TripLeg_Node final :
   void _internal_set_traffic_signal(bool value);
   public:
 
+  // uint32 stop_impact = 22;
+  bool has_stop_impact() const;
+  private:
+  bool _internal_has_stop_impact() const;
+  public:
+  void clear_stop_impact();
+  uint32_t stop_impact() const;
+  void set_stop_impact(uint32_t value);
+  private:
+  uint32_t _internal_stop_impact() const;
+  void _internal_set_stop_impact(uint32_t value);
+  public:
+
+  void clear_has_stop_impact();
+  HasStopImpactCase has_stop_impact_case() const;
   // @@protoc_insertion_point(class_scope:valhalla.TripLeg.Node)
  private:
   class _Internal;
+  void set_has_stop_impact();
+
+  inline bool has_has_stop_impact() const;
+  inline void clear_has_has_stop_impact();
 
   template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
@@ -3643,7 +3670,14 @@ class TripLeg_Node final :
   int type_;
   bool fork_;
   bool traffic_signal_;
+  union HasStopImpactUnion {
+    constexpr HasStopImpactUnion() : _constinit_{} {}
+      ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
+    uint32_t stop_impact_;
+  } has_stop_impact_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  uint32_t _oneof_case_[1];
+
   friend struct ::TableStruct_trip_2eproto;
 };
 // -------------------------------------------------------------------
@@ -4576,6 +4610,8 @@ class TripLeg final :
     TripLeg_Use_kLivingStreetUse;
   static constexpr Use kServiceRoadUse =
     TripLeg_Use_kServiceRoadUse;
+  static constexpr Use kCycleStreetUse =
+    TripLeg_Use_kCycleStreetUse;
   static constexpr Use kCyclewayUse =
     TripLeg_Use_kCyclewayUse;
   static constexpr Use kMountainBikeUse =
@@ -4598,6 +4634,8 @@ class TripLeg final :
     TripLeg_Use_kElevatorUse;
   static constexpr Use kEscalatorUse =
     TripLeg_Use_kEscalatorUse;
+  static constexpr Use kLadderUse =
+    TripLeg_Use_kLadderUse;
   static constexpr Use kRestAreaUse =
     TripLeg_Use_kRestAreaUse;
   static constexpr Use kServiceAreaUse =
@@ -9747,6 +9785,53 @@ inline void TripLeg_Node::set_traffic_signal(bool value) {
   // @@protoc_insertion_point(field_set:valhalla.TripLeg.Node.traffic_signal)
 }
 
+// uint32 stop_impact = 22;
+inline bool TripLeg_Node::_internal_has_stop_impact() const {
+  return has_stop_impact_case() == kStopImpact;
+}
+inline bool TripLeg_Node::has_stop_impact() const {
+  return _internal_has_stop_impact();
+}
+inline void TripLeg_Node::set_has_stop_impact() {
+  _oneof_case_[0] = kStopImpact;
+}
+inline void TripLeg_Node::clear_stop_impact() {
+  if (_internal_has_stop_impact()) {
+    has_stop_impact_.stop_impact_ = 0u;
+    clear_has_has_stop_impact();
+  }
+}
+inline uint32_t TripLeg_Node::_internal_stop_impact() const {
+  if (_internal_has_stop_impact()) {
+    return has_stop_impact_.stop_impact_;
+  }
+  return 0u;
+}
+inline void TripLeg_Node::_internal_set_stop_impact(uint32_t value) {
+  if (!_internal_has_stop_impact()) {
+    clear_has_stop_impact();
+    set_has_stop_impact();
+  }
+  has_stop_impact_.stop_impact_ = value;
+}
+inline uint32_t TripLeg_Node::stop_impact() const {
+  // @@protoc_insertion_point(field_get:valhalla.TripLeg.Node.stop_impact)
+  return _internal_stop_impact();
+}
+inline void TripLeg_Node::set_stop_impact(uint32_t value) {
+  _internal_set_stop_impact(value);
+  // @@protoc_insertion_point(field_set:valhalla.TripLeg.Node.stop_impact)
+}
+
+inline bool TripLeg_Node::has_has_stop_impact() const {
+  return has_stop_impact_case() != HAS_STOP_IMPACT_NOT_SET;
+}
+inline void TripLeg_Node::clear_has_has_stop_impact() {
+  _oneof_case_[0] = HAS_STOP_IMPACT_NOT_SET;
+}
+inline TripLeg_Node::HasStopImpactCase TripLeg_Node::has_stop_impact_case() const {
+  return TripLeg_Node::HasStopImpactCase(_oneof_case_[0]);
+}
 // -------------------------------------------------------------------
 
 // TripLeg_Admin

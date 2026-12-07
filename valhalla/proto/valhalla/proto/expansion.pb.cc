@@ -51,7 +51,9 @@ PROTOBUF_CONSTEXPR Expansion::Expansion(
   , flow_sources_()
   , _flow_sources_cached_byte_size_(0)
   , travel_modes_()
-  , _travel_modes_cached_byte_size_(0){}
+  , _travel_modes_cached_byte_size_(0)
+  , expansion_index_()
+  , _expansion_index_cached_byte_size_(0){}
 struct ExpansionDefaultTypeInternal {
   PROTOBUF_CONSTEXPR ExpansionDefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -384,7 +386,8 @@ Expansion::Expansion(::PROTOBUF_NAMESPACE_ID::Arena* arena,
   geometries_(arena),
   expansion_type_(arena),
   flow_sources_(arena),
-  travel_modes_(arena) {
+  travel_modes_(arena),
+  expansion_index_(arena) {
   SharedCtor();
   // @@protoc_insertion_point(arena_constructor:valhalla.Expansion)
 }
@@ -399,7 +402,8 @@ Expansion::Expansion(const Expansion& from)
       geometries_(from.geometries_),
       expansion_type_(from.expansion_type_),
       flow_sources_(from.flow_sources_),
-      travel_modes_(from.travel_modes_) {
+      travel_modes_(from.travel_modes_),
+      expansion_index_(from.expansion_index_) {
   _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
   // @@protoc_insertion_point(copy_constructor:valhalla.Expansion)
 }
@@ -440,6 +444,7 @@ void Expansion::Clear() {
   expansion_type_.Clear();
   flow_sources_.Clear();
   travel_modes_.Clear();
+  expansion_index_.Clear();
   _internal_metadata_.Clear<std::string>();
 }
 
@@ -564,6 +569,17 @@ const char* Expansion::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx
         } else
           goto handle_unusual;
         continue;
+      // repeated uint32 expansion_index = 11 [packed = true];
+      case 11:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 90)) {
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::PackedUInt32Parser(_internal_mutable_expansion_index(), ptr, ctx);
+          CHK_(ptr);
+        } else if (static_cast<uint8_t>(tag) == 88) {
+          _internal_add_expansion_index(::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr));
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -679,6 +695,15 @@ uint8_t* Expansion::_InternalSerialize(
     if (byte_size > 0) {
       target = stream->WriteEnumPacked(
           10, travel_modes_, byte_size, target);
+    }
+  }
+
+  // repeated uint32 expansion_index = 11 [packed = true];
+  {
+    int byte_size = _expansion_index_cached_byte_size_.load(std::memory_order_relaxed);
+    if (byte_size > 0) {
+      target = stream->WriteUInt32Packed(
+          11, _internal_expansion_index(), byte_size, target);
     }
   }
 
@@ -840,6 +865,20 @@ size_t Expansion::ByteSizeLong() const {
     total_size += data_size;
   }
 
+  // repeated uint32 expansion_index = 11 [packed = true];
+  {
+    size_t data_size = ::_pbi::WireFormatLite::
+      UInt32Size(this->expansion_index_);
+    if (data_size > 0) {
+      total_size += 1 +
+        ::_pbi::WireFormatLite::Int32Size(static_cast<int32_t>(data_size));
+    }
+    int cached_size = ::_pbi::ToCachedSize(data_size);
+    _expansion_index_cached_byte_size_.store(cached_size,
+                                    std::memory_order_relaxed);
+    total_size += data_size;
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     total_size += _internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).size();
   }
@@ -870,6 +909,7 @@ void Expansion::MergeFrom(const Expansion& from) {
   expansion_type_.MergeFrom(from.expansion_type_);
   flow_sources_.MergeFrom(from.flow_sources_);
   travel_modes_.MergeFrom(from.travel_modes_);
+  expansion_index_.MergeFrom(from.expansion_index_);
   _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
 }
 
@@ -897,6 +937,7 @@ void Expansion::InternalSwap(Expansion* other) {
   expansion_type_.InternalSwap(&other->expansion_type_);
   flow_sources_.InternalSwap(&other->flow_sources_);
   travel_modes_.InternalSwap(&other->travel_modes_);
+  expansion_index_.InternalSwap(&other->expansion_index_);
 }
 
 std::string Expansion::GetTypeName() const {

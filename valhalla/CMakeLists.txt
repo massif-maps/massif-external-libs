@@ -3,7 +3,7 @@ project(valhalla)
 file(GLOB valhalla_SRC_FILES "proto/valhalla/proto/*.pb.cc" "valhalla/src/worker.cc" "valhalla/src/exceptions.cc" "valhalla/src/proto_conversions.cc" "valhalla/src/baldr/*.cc" "valhalla/src/loki/*.cc" "valhalla/src/meili/*.cc" "valhalla/src/midgard/*.cc" "valhalla/src/odin/*.cc" "valhalla/src/sif/*.cc" "valhalla/src/skadi/*.cc" "valhalla/src/thor/*.cc" "valhalla/src/tyr/*.cc")
 # tz_alt.cpp is date's tz implementation with the IANA database embedded (config/tzdb),
 # which is why the date subproject here is headers only.
-list(APPEND valhalla_SRC_FILES "${PROJECT_SOURCE_DIR}/valhalla/src/baldr/tz_alt.cpp")
+list(APPEND valhalla_SRC_FILES "${PROJECT_SOURCE_DIR}/valhalla/src/baldr/tz_alt.cpp" "${PROJECT_SOURCE_DIR}/valhalla/src/filesystem_utils.cc")
 
 # On Apple, tz_alt.cpp resolves the local zone through date::iOSUtils (NSTimeZone), implemented
 # here. Upstream adds it the same way in src/baldr/CMakeLists.txt.
@@ -50,7 +50,7 @@ elseif(ANDROID OR APPLE)
   set(valhalla_FLAGS ${valhalla_FLAGS} "-Wno-conversion" "-Wno-narrowing" "-Wno-shorten-64-to-32")
 endif()
 
-set(valhalla_INCLUDE_DIRS "${PROJECT_SOURCE_DIR}/config" "${PROJECT_SOURCE_DIR}/config/valhalla" "${PROJECT_SOURCE_DIR}/config/valhalla/odin" "${PROJECT_SOURCE_DIR}/config/tzdb" "${PROJECT_SOURCE_DIR}/proto" "${PROJECT_SOURCE_DIR}/proto/valhalla" "${PROJECT_SOURCE_DIR}/valhalla" "${PROJECT_SOURCE_DIR}/valhalla/valhalla" "${PROJECT_SOURCE_DIR}/valhalla/third_party/date/include" "${PROJECT_SOURCE_DIR}/valhalla/third_party/unordered_dense/include" PARENT_SCOPE)
+set(valhalla_INCLUDE_DIRS "${PROJECT_SOURCE_DIR}/config" "${PROJECT_SOURCE_DIR}/config/valhalla" "${PROJECT_SOURCE_DIR}/config/valhalla/odin" "${PROJECT_SOURCE_DIR}/config/tzdb" "${PROJECT_SOURCE_DIR}/proto" "${PROJECT_SOURCE_DIR}/proto/valhalla" "${PROJECT_SOURCE_DIR}/valhalla" "${PROJECT_SOURCE_DIR}/valhalla/valhalla" "${PROJECT_SOURCE_DIR}/valhalla/third_party/date/include" "${PROJECT_SOURCE_DIR}/valhalla/third_party/unordered_dense/include" "${PROJECT_SOURCE_DIR}/valhalla/third_party/flatbush" PARENT_SCOPE)
 
 if(SINGLE_LIBRARY)
   set(valhalla_SRC_FILES ${valhalla_SRC_FILES} PARENT_SCOPE)
@@ -58,7 +58,7 @@ if(SINGLE_LIBRARY)
   add_library(valhalla INTERFACE)
 else()
   add_compile_options(${valhalla_FLAGS})
-  include_directories("${PROJECT_SOURCE_DIR}/config" "${PROJECT_SOURCE_DIR}/config/valhalla" "${PROJECT_SOURCE_DIR}/config/valhalla/odin" "${PROJECT_SOURCE_DIR}/config/tzdb" "${PROJECT_SOURCE_DIR}/proto" "${PROJECT_SOURCE_DIR}/proto/valhalla" "${PROJECT_SOURCE_DIR}/valhalla" "${PROJECT_SOURCE_DIR}/valhalla/valhalla" "${PROJECT_SOURCE_DIR}/valhalla/third_party/date/include" "${PROJECT_SOURCE_DIR}/valhalla/third_party/unordered_dense/include" "${PROJECT_SOURCE_DIR}/../protobuf/protobuf/src" "${PROJECT_SOURCE_DIR}/../rapidjson/include" "${PROJECT_SOURCE_DIR}/../sqlite" "${PROJECT_SOURCE_DIR}/../sqlite3pp")
+  include_directories("${PROJECT_SOURCE_DIR}/config" "${PROJECT_SOURCE_DIR}/config/valhalla" "${PROJECT_SOURCE_DIR}/config/valhalla/odin" "${PROJECT_SOURCE_DIR}/config/tzdb" "${PROJECT_SOURCE_DIR}/proto" "${PROJECT_SOURCE_DIR}/proto/valhalla" "${PROJECT_SOURCE_DIR}/valhalla" "${PROJECT_SOURCE_DIR}/valhalla/valhalla" "${PROJECT_SOURCE_DIR}/valhalla/third_party/date/include" "${PROJECT_SOURCE_DIR}/valhalla/third_party/unordered_dense/include" "${PROJECT_SOURCE_DIR}/valhalla/third_party/flatbush" "${PROJECT_SOURCE_DIR}/../protobuf/protobuf/src" "${PROJECT_SOURCE_DIR}/../rapidjson/include" "${PROJECT_SOURCE_DIR}/../sqlite" "${PROJECT_SOURCE_DIR}/../sqlite3pp")
 #  include_directories("${PROJECT_SOURCE_DIR}/config" "${PROJECT_SOURCE_DIR}/config/valhalla" "${PROJECT_SOURCE_DIR}/proto" "${PROJECT_SOURCE_DIR}/proto/valhalla" "${PROJECT_SOURCE_DIR}/valhalla" "${PROJECT_SOURCE_DIR}/valhalla/valhalla" "${PROJECT_SOURCE_DIR}/../protobuf/protobuf/src"  "${PROJECT_SOURCE_DIR}/../protobuf/protobuf/third_party/abseil-cpp" "${PROJECT_SOURCE_DIR}/../protobuf/protobuf/third_party/utf8_range" "${PROJECT_SOURCE_DIR}/../rapidjson/include" "${PROJECT_SOURCE_DIR}/../date/include" "${PROJECT_SOURCE_DIR}/../sqlite" "${PROJECT_SOURCE_DIR}/../sqlite3pp")
   add_library(valhalla OBJECT ${valhalla_SRC_FILES})
 endif()

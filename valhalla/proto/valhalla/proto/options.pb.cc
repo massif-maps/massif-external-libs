@@ -90,7 +90,7 @@ PROTOBUF_CONSTEXPR CostFactorEdge::CostFactorEdge(
   , factor_(0)
   , start_(0)
   , end_(0)
-  , ignore_access_restrictions_(false){}
+  , allow_types_(0u){}
 struct CostFactorEdgeDefaultTypeInternal {
   PROTOBUF_CONSTEXPR CostFactorEdgeDefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -216,7 +216,7 @@ PROTOBUF_CONSTEXPR LinearFeatureCost::LinearFeatureCost(
   : locations_()
   , shape_()
   , cost_factor_(0)
-  , ignore_access_restrictions_(false){}
+  , allow_types_(0u){}
 struct LinearFeatureCostDefaultTypeInternal {
   PROTOBUF_CONSTEXPR LinearFeatureCostDefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -766,13 +766,14 @@ bool Options_ExpansionProperties_IsValid(int value) {
     case 6:
     case 7:
     case 8:
+    case 9:
       return true;
     default:
       return false;
   }
 }
 
-static ::PROTOBUF_NAMESPACE_ID::internal::ExplicitlyConstructed<std::string> Options_ExpansionProperties_strings[9] = {};
+static ::PROTOBUF_NAMESPACE_ID::internal::ExplicitlyConstructed<std::string> Options_ExpansionProperties_strings[10] = {};
 
 static const char Options_ExpansionProperties_names[] =
   "cost"
@@ -780,6 +781,7 @@ static const char Options_ExpansionProperties_names[] =
   "duration"
   "edge_id"
   "edge_status"
+  "expansion_index"
   "expansion_type"
   "flow_sources"
   "pred_edge_id"
@@ -791,10 +793,11 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::EnumEntry Options_ExpansionPrope
   { {Options_ExpansionProperties_names + 12, 8}, 1 },
   { {Options_ExpansionProperties_names + 20, 7}, 4 },
   { {Options_ExpansionProperties_names + 27, 11}, 3 },
-  { {Options_ExpansionProperties_names + 38, 14}, 6 },
-  { {Options_ExpansionProperties_names + 52, 12}, 7 },
-  { {Options_ExpansionProperties_names + 64, 12}, 5 },
-  { {Options_ExpansionProperties_names + 76, 11}, 8 },
+  { {Options_ExpansionProperties_names + 38, 15}, 9 },
+  { {Options_ExpansionProperties_names + 53, 14}, 6 },
+  { {Options_ExpansionProperties_names + 67, 12}, 7 },
+  { {Options_ExpansionProperties_names + 79, 12}, 5 },
+  { {Options_ExpansionProperties_names + 91, 11}, 8 },
 };
 
 static const int Options_ExpansionProperties_entries_by_number[] = {
@@ -803,10 +806,11 @@ static const int Options_ExpansionProperties_entries_by_number[] = {
   1, // 2 -> distance
   4, // 3 -> edge_status
   3, // 4 -> edge_id
-  7, // 5 -> pred_edge_id
-  5, // 6 -> expansion_type
-  6, // 7 -> flow_sources
-  8, // 8 -> travel_mode
+  8, // 5 -> pred_edge_id
+  6, // 6 -> expansion_type
+  7, // 7 -> flow_sources
+  9, // 8 -> travel_mode
+  5, // 9 -> expansion_index
 };
 
 const std::string& Options_ExpansionProperties_Name(
@@ -815,12 +819,12 @@ const std::string& Options_ExpansionProperties_Name(
       ::PROTOBUF_NAMESPACE_ID::internal::InitializeEnumStrings(
           Options_ExpansionProperties_entries,
           Options_ExpansionProperties_entries_by_number,
-          9, Options_ExpansionProperties_strings);
+          10, Options_ExpansionProperties_strings);
   (void) dummy;
   int idx = ::PROTOBUF_NAMESPACE_ID::internal::LookUpEnumName(
       Options_ExpansionProperties_entries,
       Options_ExpansionProperties_entries_by_number,
-      9, value);
+      10, value);
   return idx == -1 ? ::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString() :
                      Options_ExpansionProperties_strings[idx].get();
 }
@@ -828,7 +832,7 @@ bool Options_ExpansionProperties_Parse(
     ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, Options_ExpansionProperties* value) {
   int int_value;
   bool success = ::PROTOBUF_NAMESPACE_ID::internal::LookUpEnumValue(
-      Options_ExpansionProperties_entries, 9, name, &int_value);
+      Options_ExpansionProperties_entries, 10, name, &int_value);
   if (success) {
     *value = static_cast<Options_ExpansionProperties>(int_value);
   }
@@ -844,6 +848,7 @@ constexpr Options_ExpansionProperties Options::pred_edge_id;
 constexpr Options_ExpansionProperties Options::expansion_type;
 constexpr Options_ExpansionProperties Options::flow_sources;
 constexpr Options_ExpansionProperties Options::travel_mode;
+constexpr Options_ExpansionProperties Options::expansion_index;
 constexpr Options_ExpansionProperties Options::ExpansionProperties_MIN;
 constexpr Options_ExpansionProperties Options::ExpansionProperties_MAX;
 constexpr int Options::ExpansionProperties_ARRAYSIZE;
@@ -2425,16 +2430,16 @@ CostFactorEdge::CostFactorEdge(const CostFactorEdge& from)
   : ::PROTOBUF_NAMESPACE_ID::MessageLite() {
   _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
   ::memcpy(&id_, &from.id_,
-    static_cast<size_t>(reinterpret_cast<char*>(&ignore_access_restrictions_) -
-    reinterpret_cast<char*>(&id_)) + sizeof(ignore_access_restrictions_));
+    static_cast<size_t>(reinterpret_cast<char*>(&allow_types_) -
+    reinterpret_cast<char*>(&id_)) + sizeof(allow_types_));
   // @@protoc_insertion_point(copy_constructor:valhalla.CostFactorEdge)
 }
 
 inline void CostFactorEdge::SharedCtor() {
 ::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
     reinterpret_cast<char*>(&id_) - reinterpret_cast<char*>(this)),
-    0, static_cast<size_t>(reinterpret_cast<char*>(&ignore_access_restrictions_) -
-    reinterpret_cast<char*>(&id_)) + sizeof(ignore_access_restrictions_));
+    0, static_cast<size_t>(reinterpret_cast<char*>(&allow_types_) -
+    reinterpret_cast<char*>(&id_)) + sizeof(allow_types_));
 }
 
 CostFactorEdge::~CostFactorEdge() {
@@ -2461,8 +2466,8 @@ void CostFactorEdge::Clear() {
   (void) cached_has_bits;
 
   ::memset(&id_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&ignore_access_restrictions_) -
-      reinterpret_cast<char*>(&id_)) + sizeof(ignore_access_restrictions_));
+      reinterpret_cast<char*>(&allow_types_) -
+      reinterpret_cast<char*>(&id_)) + sizeof(allow_types_));
   _internal_metadata_.Clear<std::string>();
 }
 
@@ -2504,10 +2509,10 @@ const char* CostFactorEdge::_InternalParse(const char* ptr, ::_pbi::ParseContext
         } else
           goto handle_unusual;
         continue;
-      // bool ignore_access_restrictions = 5;
-      case 5:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 40)) {
-          ignore_access_restrictions_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+      // uint32 allow_types = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 48)) {
+          allow_types_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -2577,10 +2582,10 @@ uint8_t* CostFactorEdge::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteDoubleToArray(4, this->_internal_end(), target);
   }
 
-  // bool ignore_access_restrictions = 5;
-  if (this->_internal_ignore_access_restrictions() != 0) {
+  // uint32 allow_types = 6;
+  if (this->_internal_allow_types() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteBoolToArray(5, this->_internal_ignore_access_restrictions(), target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(6, this->_internal_allow_types(), target);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -2631,9 +2636,9 @@ size_t CostFactorEdge::ByteSizeLong() const {
     total_size += 1 + 8;
   }
 
-  // bool ignore_access_restrictions = 5;
-  if (this->_internal_ignore_access_restrictions() != 0) {
-    total_size += 1 + 1;
+  // uint32 allow_types = 6;
+  if (this->_internal_allow_types() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_allow_types());
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -2680,8 +2685,8 @@ void CostFactorEdge::MergeFrom(const CostFactorEdge& from) {
   if (raw_end != 0) {
     _internal_set_end(from._internal_end());
   }
-  if (from._internal_ignore_access_restrictions() != 0) {
-    _internal_set_ignore_access_restrictions(from._internal_ignore_access_restrictions());
+  if (from._internal_allow_types() != 0) {
+    _internal_set_allow_types(from._internal_allow_types());
   }
   _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
 }
@@ -2701,8 +2706,8 @@ void CostFactorEdge::InternalSwap(CostFactorEdge* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(CostFactorEdge, ignore_access_restrictions_)
-      + sizeof(CostFactorEdge::ignore_access_restrictions_)
+      PROTOBUF_FIELD_OFFSET(CostFactorEdge, allow_types_)
+      + sizeof(CostFactorEdge::allow_types_)
       - PROTOBUF_FIELD_OFFSET(CostFactorEdge, id_)>(
           reinterpret_cast<char*>(&id_),
           reinterpret_cast<char*>(&other->id_));
@@ -4143,6 +4148,26 @@ Costing_Options::Costing_Options(const Costing_Options& from)
       break;
     }
   }
+  clear_has_has_steps_factor();
+  switch (from.has_steps_factor_case()) {
+    case kStepsFactor: {
+      _internal_set_steps_factor(from._internal_steps_factor());
+      break;
+    }
+    case HAS_STEPS_FACTOR_NOT_SET: {
+      break;
+    }
+  }
+  clear_has_has_use_curvature();
+  switch (from.has_use_curvature_case()) {
+    case kUseCurvature: {
+      _internal_set_use_curvature(from._internal_use_curvature());
+      break;
+    }
+    case HAS_USE_CURVATURE_NOT_SET: {
+      break;
+    }
+  }
   clear_has_has_non_network_penalty();
   switch (from.has_non_network_penalty_case()) {
     case kNonNetworkPenalty: {
@@ -4225,6 +4250,8 @@ clear_has_has_hgv_no_access_penalty();
 clear_has_has_speed_penalty_factor();
 clear_has_has_multimodal_start_end_max_distance();
 clear_has_has_low_class_factor();
+clear_has_has_steps_factor();
+clear_has_has_use_curvature();
 clear_has_has_non_network_penalty();
 }
 
@@ -4431,6 +4458,12 @@ inline void Costing_Options::SharedDtor() {
   }
   if (has_has_low_class_factor()) {
     clear_has_low_class_factor();
+  }
+  if (has_has_steps_factor()) {
+    clear_has_steps_factor();
+  }
+  if (has_has_use_curvature()) {
+    clear_has_use_curvature();
   }
   if (has_has_non_network_penalty()) {
     clear_has_non_network_penalty();
@@ -5337,6 +5370,34 @@ void Costing_Options::clear_has_low_class_factor() {
   _oneof_case_[63] = HAS_LOW_CLASS_FACTOR_NOT_SET;
 }
 
+void Costing_Options::clear_has_steps_factor() {
+// @@protoc_insertion_point(one_of_clear_start:valhalla.Costing.Options)
+  switch (has_steps_factor_case()) {
+    case kStepsFactor: {
+      // No need to clear
+      break;
+    }
+    case HAS_STEPS_FACTOR_NOT_SET: {
+      break;
+    }
+  }
+  _oneof_case_[64] = HAS_STEPS_FACTOR_NOT_SET;
+}
+
+void Costing_Options::clear_has_use_curvature() {
+// @@protoc_insertion_point(one_of_clear_start:valhalla.Costing.Options)
+  switch (has_use_curvature_case()) {
+    case kUseCurvature: {
+      // No need to clear
+      break;
+    }
+    case HAS_USE_CURVATURE_NOT_SET: {
+      break;
+    }
+  }
+  _oneof_case_[65] = HAS_USE_CURVATURE_NOT_SET;
+}
+
 void Costing_Options::clear_has_non_network_penalty() {
 // @@protoc_insertion_point(one_of_clear_start:valhalla.Costing.Options)
   switch (has_non_network_penalty_case()) {
@@ -5348,7 +5409,7 @@ void Costing_Options::clear_has_non_network_penalty() {
       break;
     }
   }
-  _oneof_case_[64] = HAS_NON_NETWORK_PENALTY_NOT_SET;
+  _oneof_case_[66] = HAS_NON_NETWORK_PENALTY_NOT_SET;
 }
 
 
@@ -5431,6 +5492,8 @@ void Costing_Options::Clear() {
   clear_has_speed_penalty_factor();
   clear_has_multimodal_start_end_max_distance();
   clear_has_low_class_factor();
+  clear_has_steps_factor();
+  clear_has_use_curvature();
   clear_has_non_network_penalty();
   _internal_metadata_.Clear<std::string>();
 }
@@ -6258,6 +6321,22 @@ const char* Costing_Options::_InternalParse(const char* ptr, ::_pbi::ParseContex
         } else
           goto handle_unusual;
         continue;
+      // float steps_factor = 99;
+      case 99:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 29)) {
+          _internal_set_steps_factor(::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr));
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // float use_curvature = 100;
+      case 100:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 37)) {
+          _internal_set_use_curvature(::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr));
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
       // float non_network_penalty = 200;
       case 200:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 69)) {
@@ -6917,6 +6996,18 @@ uint8_t* Costing_Options::_InternalSerialize(
   if (_internal_has_low_class_factor()) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteFloatToArray(97, this->_internal_low_class_factor(), target);
+  }
+
+  // float steps_factor = 99;
+  if (_internal_has_steps_factor()) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(99, this->_internal_steps_factor(), target);
+  }
+
+  // float use_curvature = 100;
+  if (_internal_has_use_curvature()) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(100, this->_internal_use_curvature(), target);
   }
 
   // float non_network_penalty = 200;
@@ -7796,6 +7887,26 @@ size_t Costing_Options::ByteSizeLong() const {
       break;
     }
   }
+  switch (has_steps_factor_case()) {
+    // float steps_factor = 99;
+    case kStepsFactor: {
+      total_size += 2 + 4;
+      break;
+    }
+    case HAS_STEPS_FACTOR_NOT_SET: {
+      break;
+    }
+  }
+  switch (has_use_curvature_case()) {
+    // float use_curvature = 100;
+    case kUseCurvature: {
+      total_size += 2 + 4;
+      break;
+    }
+    case HAS_USE_CURVATURE_NOT_SET: {
+      break;
+    }
+  }
   switch (has_non_network_penalty_case()) {
     // float non_network_penalty = 200;
     case kNonNetworkPenalty: {
@@ -8497,6 +8608,24 @@ void Costing_Options::MergeFrom(const Costing_Options& from) {
       break;
     }
   }
+  switch (from.has_steps_factor_case()) {
+    case kStepsFactor: {
+      _internal_set_steps_factor(from._internal_steps_factor());
+      break;
+    }
+    case HAS_STEPS_FACTOR_NOT_SET: {
+      break;
+    }
+  }
+  switch (from.has_use_curvature_case()) {
+    case kUseCurvature: {
+      _internal_set_use_curvature(from._internal_use_curvature());
+      break;
+    }
+    case HAS_USE_CURVATURE_NOT_SET: {
+      break;
+    }
+  }
   switch (from.has_non_network_penalty_case()) {
     case kNonNetworkPenalty: {
       _internal_set_non_network_penalty(from._internal_non_network_penalty());
@@ -8599,6 +8728,8 @@ void Costing_Options::InternalSwap(Costing_Options* other) {
   swap(has_speed_penalty_factor_, other->has_speed_penalty_factor_);
   swap(has_multimodal_start_end_max_distance_, other->has_multimodal_start_end_max_distance_);
   swap(has_low_class_factor_, other->has_low_class_factor_);
+  swap(has_steps_factor_, other->has_steps_factor_);
+  swap(has_use_curvature_, other->has_use_curvature_);
   swap(has_non_network_penalty_, other->has_non_network_penalty_);
   swap(_oneof_case_[0], other->_oneof_case_[0]);
   swap(_oneof_case_[1], other->_oneof_case_[1]);
@@ -8665,6 +8796,8 @@ void Costing_Options::InternalSwap(Costing_Options* other) {
   swap(_oneof_case_[62], other->_oneof_case_[62]);
   swap(_oneof_case_[63], other->_oneof_case_[63]);
   swap(_oneof_case_[64], other->_oneof_case_[64]);
+  swap(_oneof_case_[65], other->_oneof_case_[65]);
+  swap(_oneof_case_[66], other->_oneof_case_[66]);
 }
 
 std::string Costing_Options::GetTypeName() const {
@@ -9095,16 +9228,16 @@ LinearFeatureCost::LinearFeatureCost(const LinearFeatureCost& from)
       shape_(from.shape_) {
   _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
   ::memcpy(&cost_factor_, &from.cost_factor_,
-    static_cast<size_t>(reinterpret_cast<char*>(&ignore_access_restrictions_) -
-    reinterpret_cast<char*>(&cost_factor_)) + sizeof(ignore_access_restrictions_));
+    static_cast<size_t>(reinterpret_cast<char*>(&allow_types_) -
+    reinterpret_cast<char*>(&cost_factor_)) + sizeof(allow_types_));
   // @@protoc_insertion_point(copy_constructor:valhalla.LinearFeatureCost)
 }
 
 inline void LinearFeatureCost::SharedCtor() {
 ::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
     reinterpret_cast<char*>(&cost_factor_) - reinterpret_cast<char*>(this)),
-    0, static_cast<size_t>(reinterpret_cast<char*>(&ignore_access_restrictions_) -
-    reinterpret_cast<char*>(&cost_factor_)) + sizeof(ignore_access_restrictions_));
+    0, static_cast<size_t>(reinterpret_cast<char*>(&allow_types_) -
+    reinterpret_cast<char*>(&cost_factor_)) + sizeof(allow_types_));
 }
 
 LinearFeatureCost::~LinearFeatureCost() {
@@ -9133,8 +9266,8 @@ void LinearFeatureCost::Clear() {
   locations_.Clear();
   shape_.Clear();
   ::memset(&cost_factor_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&ignore_access_restrictions_) -
-      reinterpret_cast<char*>(&cost_factor_)) + sizeof(ignore_access_restrictions_));
+      reinterpret_cast<char*>(&allow_types_) -
+      reinterpret_cast<char*>(&cost_factor_)) + sizeof(allow_types_));
   _internal_metadata_.Clear<std::string>();
 }
 
@@ -9178,10 +9311,10 @@ const char* LinearFeatureCost::_InternalParse(const char* ptr, ::_pbi::ParseCont
         } else
           goto handle_unusual;
         continue;
-      // bool ignore_access_restrictions = 4;
-      case 4:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 32)) {
-          ignore_access_restrictions_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+      // uint32 allow_types = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 40)) {
+          allow_types_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -9241,10 +9374,10 @@ uint8_t* LinearFeatureCost::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteDoubleToArray(3, this->_internal_cost_factor(), target);
   }
 
-  // bool ignore_access_restrictions = 4;
-  if (this->_internal_ignore_access_restrictions() != 0) {
+  // uint32 allow_types = 5;
+  if (this->_internal_allow_types() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteBoolToArray(4, this->_internal_ignore_access_restrictions(), target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(5, this->_internal_allow_types(), target);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -9286,9 +9419,9 @@ size_t LinearFeatureCost::ByteSizeLong() const {
     total_size += 1 + 8;
   }
 
-  // bool ignore_access_restrictions = 4;
-  if (this->_internal_ignore_access_restrictions() != 0) {
-    total_size += 1 + 1;
+  // uint32 allow_types = 5;
+  if (this->_internal_allow_types() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_allow_types());
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -9320,8 +9453,8 @@ void LinearFeatureCost::MergeFrom(const LinearFeatureCost& from) {
   if (raw_cost_factor != 0) {
     _internal_set_cost_factor(from._internal_cost_factor());
   }
-  if (from._internal_ignore_access_restrictions() != 0) {
-    _internal_set_ignore_access_restrictions(from._internal_ignore_access_restrictions());
+  if (from._internal_allow_types() != 0) {
+    _internal_set_allow_types(from._internal_allow_types());
   }
   _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
 }
@@ -9343,8 +9476,8 @@ void LinearFeatureCost::InternalSwap(LinearFeatureCost* other) {
   locations_.InternalSwap(&other->locations_);
   shape_.InternalSwap(&other->shape_);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(LinearFeatureCost, ignore_access_restrictions_)
-      + sizeof(LinearFeatureCost::ignore_access_restrictions_)
+      PROTOBUF_FIELD_OFFSET(LinearFeatureCost, allow_types_)
+      + sizeof(LinearFeatureCost::allow_types_)
       - PROTOBUF_FIELD_OFFSET(LinearFeatureCost, cost_factor_)>(
           reinterpret_cast<char*>(&cost_factor_),
           reinterpret_cast<char*>(&other->cost_factor_));

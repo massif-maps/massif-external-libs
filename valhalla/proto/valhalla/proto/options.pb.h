@@ -261,12 +261,13 @@ enum Options_ExpansionProperties : int {
   Options_ExpansionProperties_expansion_type = 6,
   Options_ExpansionProperties_flow_sources = 7,
   Options_ExpansionProperties_travel_mode = 8,
+  Options_ExpansionProperties_expansion_index = 9,
   Options_ExpansionProperties_Options_ExpansionProperties_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
   Options_ExpansionProperties_Options_ExpansionProperties_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
 };
 bool Options_ExpansionProperties_IsValid(int value);
 constexpr Options_ExpansionProperties Options_ExpansionProperties_ExpansionProperties_MIN = Options_ExpansionProperties_cost;
-constexpr Options_ExpansionProperties Options_ExpansionProperties_ExpansionProperties_MAX = Options_ExpansionProperties_travel_mode;
+constexpr Options_ExpansionProperties Options_ExpansionProperties_ExpansionProperties_MAX = Options_ExpansionProperties_expansion_index;
 constexpr int Options_ExpansionProperties_ExpansionProperties_ARRAYSIZE = Options_ExpansionProperties_ExpansionProperties_MAX + 1;
 
 const std::string& Options_ExpansionProperties_Name(Options_ExpansionProperties value);
@@ -1358,7 +1359,7 @@ class CostFactorEdge final :
     kFactorFieldNumber = 2,
     kStartFieldNumber = 3,
     kEndFieldNumber = 4,
-    kIgnoreAccessRestrictionsFieldNumber = 5,
+    kAllowTypesFieldNumber = 6,
   };
   // uint64 id = 1;
   void clear_id();
@@ -1396,13 +1397,13 @@ class CostFactorEdge final :
   void _internal_set_end(double value);
   public:
 
-  // bool ignore_access_restrictions = 5;
-  void clear_ignore_access_restrictions();
-  bool ignore_access_restrictions() const;
-  void set_ignore_access_restrictions(bool value);
+  // uint32 allow_types = 6;
+  void clear_allow_types();
+  uint32_t allow_types() const;
+  void set_allow_types(uint32_t value);
   private:
-  bool _internal_ignore_access_restrictions() const;
-  void _internal_set_ignore_access_restrictions(bool value);
+  uint32_t _internal_allow_types() const;
+  void _internal_set_allow_types(uint32_t value);
   public:
 
   // @@protoc_insertion_point(class_scope:valhalla.CostFactorEdge)
@@ -1416,7 +1417,7 @@ class CostFactorEdge final :
   double factor_;
   double start_;
   double end_;
-  bool ignore_access_restrictions_;
+  uint32_t allow_types_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_options_2eproto;
 };
@@ -2297,6 +2298,16 @@ class Costing_Options final :
     HAS_LOW_CLASS_FACTOR_NOT_SET = 0,
   };
 
+  enum HasStepsFactorCase {
+    kStepsFactor = 99,
+    HAS_STEPS_FACTOR_NOT_SET = 0,
+  };
+
+  enum HasUseCurvatureCase {
+    kUseCurvature = 100,
+    HAS_USE_CURVATURE_NOT_SET = 0,
+  };
+
   enum HasNonNetworkPenaltyCase {
     kNonNetworkPenalty = 200,
     HAS_NON_NETWORK_PENALTY_NOT_SET = 0,
@@ -2469,6 +2480,8 @@ class Costing_Options final :
     kSpeedPenaltyFactorFieldNumber = 95,
     kMultimodalStartEndMaxDistanceFieldNumber = 96,
     kLowClassFactorFieldNumber = 97,
+    kStepsFactorFieldNumber = 99,
+    kUseCurvatureFieldNumber = 100,
     kNonNetworkPenaltyFieldNumber = 200,
   };
   // repeated string filter_stop_ids = 50;
@@ -3676,6 +3689,32 @@ class Costing_Options final :
   void _internal_set_low_class_factor(float value);
   public:
 
+  // float steps_factor = 99;
+  bool has_steps_factor() const;
+  private:
+  bool _internal_has_steps_factor() const;
+  public:
+  void clear_steps_factor();
+  float steps_factor() const;
+  void set_steps_factor(float value);
+  private:
+  float _internal_steps_factor() const;
+  void _internal_set_steps_factor(float value);
+  public:
+
+  // float use_curvature = 100;
+  bool has_use_curvature() const;
+  private:
+  bool _internal_has_use_curvature() const;
+  public:
+  void clear_use_curvature();
+  float use_curvature() const;
+  void set_use_curvature(float value);
+  private:
+  float _internal_use_curvature() const;
+  void _internal_set_use_curvature(float value);
+  public:
+
   // float non_network_penalty = 200;
   bool has_non_network_penalty() const;
   private:
@@ -3817,6 +3856,10 @@ class Costing_Options final :
   HasMultimodalStartEndMaxDistanceCase has_multimodal_start_end_max_distance_case() const;
   void clear_has_low_class_factor();
   HasLowClassFactorCase has_low_class_factor_case() const;
+  void clear_has_steps_factor();
+  HasStepsFactorCase has_steps_factor_case() const;
+  void clear_has_use_curvature();
+  HasUseCurvatureCase has_use_curvature_case() const;
   void clear_has_non_network_penalty();
   HasNonNetworkPenaltyCase has_non_network_penalty_case() const;
   // @@protoc_insertion_point(class_scope:valhalla.Costing.Options)
@@ -3886,6 +3929,8 @@ class Costing_Options final :
   void set_has_speed_penalty_factor();
   void set_has_multimodal_start_end_max_distance();
   void set_has_low_class_factor();
+  void set_has_steps_factor();
+  void set_has_use_curvature();
   void set_has_non_network_penalty();
 
   inline bool has_has_maneuver_penalty() const;
@@ -4079,6 +4124,12 @@ class Costing_Options final :
 
   inline bool has_has_low_class_factor() const;
   inline void clear_has_has_low_class_factor();
+
+  inline bool has_has_steps_factor() const;
+  inline void clear_has_has_steps_factor();
+
+  inline bool has_has_use_curvature() const;
+  inline void clear_has_has_use_curvature();
 
   inline bool has_has_non_network_penalty() const;
   inline void clear_has_has_non_network_penalty();
@@ -4443,13 +4494,23 @@ class Costing_Options final :
       ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
     float low_class_factor_;
   } has_low_class_factor_;
+  union HasStepsFactorUnion {
+    constexpr HasStepsFactorUnion() : _constinit_{} {}
+      ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
+    float steps_factor_;
+  } has_steps_factor_;
+  union HasUseCurvatureUnion {
+    constexpr HasUseCurvatureUnion() : _constinit_{} {}
+      ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
+    float use_curvature_;
+  } has_use_curvature_;
   union HasNonNetworkPenaltyUnion {
     constexpr HasNonNetworkPenaltyUnion() : _constinit_{} {}
       ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
     float non_network_penalty_;
   } has_non_network_penalty_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
-  uint32_t _oneof_case_[65];
+  uint32_t _oneof_case_[67];
 
   friend struct ::TableStruct_options_2eproto;
 };
@@ -4840,7 +4901,7 @@ class LinearFeatureCost final :
     kLocationsFieldNumber = 1,
     kShapeFieldNumber = 2,
     kCostFactorFieldNumber = 3,
-    kIgnoreAccessRestrictionsFieldNumber = 4,
+    kAllowTypesFieldNumber = 5,
   };
   // repeated .valhalla.Location locations = 1;
   int locations_size() const;
@@ -4887,13 +4948,13 @@ class LinearFeatureCost final :
   void _internal_set_cost_factor(double value);
   public:
 
-  // bool ignore_access_restrictions = 4;
-  void clear_ignore_access_restrictions();
-  bool ignore_access_restrictions() const;
-  void set_ignore_access_restrictions(bool value);
+  // uint32 allow_types = 5;
+  void clear_allow_types();
+  uint32_t allow_types() const;
+  void set_allow_types(uint32_t value);
   private:
-  bool _internal_ignore_access_restrictions() const;
-  void _internal_set_ignore_access_restrictions(bool value);
+  uint32_t _internal_allow_types() const;
+  void _internal_set_allow_types(uint32_t value);
   public:
 
   // @@protoc_insertion_point(class_scope:valhalla.LinearFeatureCost)
@@ -4906,7 +4967,7 @@ class LinearFeatureCost final :
   ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::valhalla::Location > locations_;
   ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::valhalla::Location > shape_;
   double cost_factor_;
-  bool ignore_access_restrictions_;
+  uint32_t allow_types_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_options_2eproto;
 };
@@ -5322,6 +5383,8 @@ class Options final :
     Options_ExpansionProperties_flow_sources;
   static constexpr ExpansionProperties travel_mode =
     Options_ExpansionProperties_travel_mode;
+  static constexpr ExpansionProperties expansion_index =
+    Options_ExpansionProperties_expansion_index;
   static inline bool ExpansionProperties_IsValid(int value) {
     return Options_ExpansionProperties_IsValid(value);
   }
@@ -7166,24 +7229,24 @@ inline void CostFactorEdge::set_end(double value) {
   // @@protoc_insertion_point(field_set:valhalla.CostFactorEdge.end)
 }
 
-// bool ignore_access_restrictions = 5;
-inline void CostFactorEdge::clear_ignore_access_restrictions() {
-  ignore_access_restrictions_ = false;
+// uint32 allow_types = 6;
+inline void CostFactorEdge::clear_allow_types() {
+  allow_types_ = 0u;
 }
-inline bool CostFactorEdge::_internal_ignore_access_restrictions() const {
-  return ignore_access_restrictions_;
+inline uint32_t CostFactorEdge::_internal_allow_types() const {
+  return allow_types_;
 }
-inline bool CostFactorEdge::ignore_access_restrictions() const {
-  // @@protoc_insertion_point(field_get:valhalla.CostFactorEdge.ignore_access_restrictions)
-  return _internal_ignore_access_restrictions();
+inline uint32_t CostFactorEdge::allow_types() const {
+  // @@protoc_insertion_point(field_get:valhalla.CostFactorEdge.allow_types)
+  return _internal_allow_types();
 }
-inline void CostFactorEdge::_internal_set_ignore_access_restrictions(bool value) {
+inline void CostFactorEdge::_internal_set_allow_types(uint32_t value) {
   
-  ignore_access_restrictions_ = value;
+  allow_types_ = value;
 }
-inline void CostFactorEdge::set_ignore_access_restrictions(bool value) {
-  _internal_set_ignore_access_restrictions(value);
-  // @@protoc_insertion_point(field_set:valhalla.CostFactorEdge.ignore_access_restrictions)
+inline void CostFactorEdge::set_allow_types(uint32_t value) {
+  _internal_set_allow_types(value);
+  // @@protoc_insertion_point(field_set:valhalla.CostFactorEdge.allow_types)
 }
 
 // -------------------------------------------------------------------
@@ -10825,6 +10888,82 @@ inline void Costing_Options::set_low_class_factor(float value) {
   // @@protoc_insertion_point(field_set:valhalla.Costing.Options.low_class_factor)
 }
 
+// float steps_factor = 99;
+inline bool Costing_Options::_internal_has_steps_factor() const {
+  return has_steps_factor_case() == kStepsFactor;
+}
+inline bool Costing_Options::has_steps_factor() const {
+  return _internal_has_steps_factor();
+}
+inline void Costing_Options::set_has_steps_factor() {
+  _oneof_case_[64] = kStepsFactor;
+}
+inline void Costing_Options::clear_steps_factor() {
+  if (_internal_has_steps_factor()) {
+    has_steps_factor_.steps_factor_ = 0;
+    clear_has_has_steps_factor();
+  }
+}
+inline float Costing_Options::_internal_steps_factor() const {
+  if (_internal_has_steps_factor()) {
+    return has_steps_factor_.steps_factor_;
+  }
+  return 0;
+}
+inline void Costing_Options::_internal_set_steps_factor(float value) {
+  if (!_internal_has_steps_factor()) {
+    clear_has_steps_factor();
+    set_has_steps_factor();
+  }
+  has_steps_factor_.steps_factor_ = value;
+}
+inline float Costing_Options::steps_factor() const {
+  // @@protoc_insertion_point(field_get:valhalla.Costing.Options.steps_factor)
+  return _internal_steps_factor();
+}
+inline void Costing_Options::set_steps_factor(float value) {
+  _internal_set_steps_factor(value);
+  // @@protoc_insertion_point(field_set:valhalla.Costing.Options.steps_factor)
+}
+
+// float use_curvature = 100;
+inline bool Costing_Options::_internal_has_use_curvature() const {
+  return has_use_curvature_case() == kUseCurvature;
+}
+inline bool Costing_Options::has_use_curvature() const {
+  return _internal_has_use_curvature();
+}
+inline void Costing_Options::set_has_use_curvature() {
+  _oneof_case_[65] = kUseCurvature;
+}
+inline void Costing_Options::clear_use_curvature() {
+  if (_internal_has_use_curvature()) {
+    has_use_curvature_.use_curvature_ = 0;
+    clear_has_has_use_curvature();
+  }
+}
+inline float Costing_Options::_internal_use_curvature() const {
+  if (_internal_has_use_curvature()) {
+    return has_use_curvature_.use_curvature_;
+  }
+  return 0;
+}
+inline void Costing_Options::_internal_set_use_curvature(float value) {
+  if (!_internal_has_use_curvature()) {
+    clear_has_use_curvature();
+    set_has_use_curvature();
+  }
+  has_use_curvature_.use_curvature_ = value;
+}
+inline float Costing_Options::use_curvature() const {
+  // @@protoc_insertion_point(field_get:valhalla.Costing.Options.use_curvature)
+  return _internal_use_curvature();
+}
+inline void Costing_Options::set_use_curvature(float value) {
+  _internal_set_use_curvature(value);
+  // @@protoc_insertion_point(field_set:valhalla.Costing.Options.use_curvature)
+}
+
 // float non_network_penalty = 200;
 inline bool Costing_Options::_internal_has_non_network_penalty() const {
   return has_non_network_penalty_case() == kNonNetworkPenalty;
@@ -10833,7 +10972,7 @@ inline bool Costing_Options::has_non_network_penalty() const {
   return _internal_has_non_network_penalty();
 }
 inline void Costing_Options::set_has_non_network_penalty() {
-  _oneof_case_[64] = kNonNetworkPenalty;
+  _oneof_case_[66] = kNonNetworkPenalty;
 }
 inline void Costing_Options::clear_non_network_penalty() {
   if (_internal_has_non_network_penalty()) {
@@ -11247,11 +11386,23 @@ inline bool Costing_Options::has_has_low_class_factor() const {
 inline void Costing_Options::clear_has_has_low_class_factor() {
   _oneof_case_[63] = HAS_LOW_CLASS_FACTOR_NOT_SET;
 }
+inline bool Costing_Options::has_has_steps_factor() const {
+  return has_steps_factor_case() != HAS_STEPS_FACTOR_NOT_SET;
+}
+inline void Costing_Options::clear_has_has_steps_factor() {
+  _oneof_case_[64] = HAS_STEPS_FACTOR_NOT_SET;
+}
+inline bool Costing_Options::has_has_use_curvature() const {
+  return has_use_curvature_case() != HAS_USE_CURVATURE_NOT_SET;
+}
+inline void Costing_Options::clear_has_has_use_curvature() {
+  _oneof_case_[65] = HAS_USE_CURVATURE_NOT_SET;
+}
 inline bool Costing_Options::has_has_non_network_penalty() const {
   return has_non_network_penalty_case() != HAS_NON_NETWORK_PENALTY_NOT_SET;
 }
 inline void Costing_Options::clear_has_has_non_network_penalty() {
-  _oneof_case_[64] = HAS_NON_NETWORK_PENALTY_NOT_SET;
+  _oneof_case_[66] = HAS_NON_NETWORK_PENALTY_NOT_SET;
 }
 inline Costing_Options::HasManeuverPenaltyCase Costing_Options::has_maneuver_penalty_case() const {
   return Costing_Options::HasManeuverPenaltyCase(_oneof_case_[0]);
@@ -11445,8 +11596,14 @@ inline Costing_Options::HasMultimodalStartEndMaxDistanceCase Costing_Options::ha
 inline Costing_Options::HasLowClassFactorCase Costing_Options::has_low_class_factor_case() const {
   return Costing_Options::HasLowClassFactorCase(_oneof_case_[63]);
 }
+inline Costing_Options::HasStepsFactorCase Costing_Options::has_steps_factor_case() const {
+  return Costing_Options::HasStepsFactorCase(_oneof_case_[64]);
+}
+inline Costing_Options::HasUseCurvatureCase Costing_Options::has_use_curvature_case() const {
+  return Costing_Options::HasUseCurvatureCase(_oneof_case_[65]);
+}
 inline Costing_Options::HasNonNetworkPenaltyCase Costing_Options::has_non_network_penalty_case() const {
-  return Costing_Options::HasNonNetworkPenaltyCase(_oneof_case_[64]);
+  return Costing_Options::HasNonNetworkPenaltyCase(_oneof_case_[66]);
 }
 // -------------------------------------------------------------------
 
@@ -11786,24 +11943,24 @@ inline void LinearFeatureCost::set_cost_factor(double value) {
   // @@protoc_insertion_point(field_set:valhalla.LinearFeatureCost.cost_factor)
 }
 
-// bool ignore_access_restrictions = 4;
-inline void LinearFeatureCost::clear_ignore_access_restrictions() {
-  ignore_access_restrictions_ = false;
+// uint32 allow_types = 5;
+inline void LinearFeatureCost::clear_allow_types() {
+  allow_types_ = 0u;
 }
-inline bool LinearFeatureCost::_internal_ignore_access_restrictions() const {
-  return ignore_access_restrictions_;
+inline uint32_t LinearFeatureCost::_internal_allow_types() const {
+  return allow_types_;
 }
-inline bool LinearFeatureCost::ignore_access_restrictions() const {
-  // @@protoc_insertion_point(field_get:valhalla.LinearFeatureCost.ignore_access_restrictions)
-  return _internal_ignore_access_restrictions();
+inline uint32_t LinearFeatureCost::allow_types() const {
+  // @@protoc_insertion_point(field_get:valhalla.LinearFeatureCost.allow_types)
+  return _internal_allow_types();
 }
-inline void LinearFeatureCost::_internal_set_ignore_access_restrictions(bool value) {
+inline void LinearFeatureCost::_internal_set_allow_types(uint32_t value) {
   
-  ignore_access_restrictions_ = value;
+  allow_types_ = value;
 }
-inline void LinearFeatureCost::set_ignore_access_restrictions(bool value) {
-  _internal_set_ignore_access_restrictions(value);
-  // @@protoc_insertion_point(field_set:valhalla.LinearFeatureCost.ignore_access_restrictions)
+inline void LinearFeatureCost::set_allow_types(uint32_t value) {
+  _internal_set_allow_types(value);
+  // @@protoc_insertion_point(field_set:valhalla.LinearFeatureCost.allow_types)
 }
 
 // -------------------------------------------------------------------
