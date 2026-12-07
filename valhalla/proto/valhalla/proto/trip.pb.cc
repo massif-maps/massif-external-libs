@@ -286,7 +286,8 @@ PROTOBUF_CONSTEXPR TripLeg_Node::TripLeg_Node(
   , type_(0)
 
   , fork_(false)
-  , traffic_signal_(false){}
+  , traffic_signal_(false)
+  , _oneof_case_{}{}
 struct TripLeg_NodeDefaultTypeInternal {
   PROTOBUF_CONSTEXPR TripLeg_NodeDefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -693,6 +694,7 @@ bool TripLeg_Use_IsValid(int value) {
     case 9:
     case 10:
     case 11:
+    case 12:
     case 20:
     case 21:
     case 24:
@@ -706,6 +708,7 @@ bool TripLeg_Use_IsValid(int value) {
     case 32:
     case 33:
     case 34:
+    case 36:
     case 40:
     case 41:
     case 42:
@@ -721,7 +724,7 @@ bool TripLeg_Use_IsValid(int value) {
   }
 }
 
-static ::PROTOBUF_NAMESPACE_ID::internal::ExplicitlyConstructed<std::string> TripLeg_Use_strings[34] = {};
+static ::PROTOBUF_NAMESPACE_ID::internal::ExplicitlyConstructed<std::string> TripLeg_Use_strings[36] = {};
 
 static const char TripLeg_Use_names[] =
   "kAlleyUse"
@@ -729,6 +732,7 @@ static const char TripLeg_Use_names[] =
   "kBusUse"
   "kConstructionUse"
   "kCuldesacUse"
+  "kCycleStreetUse"
   "kCyclewayUse"
   "kDriveThruUse"
   "kDrivewayUse"
@@ -738,6 +742,7 @@ static const char TripLeg_Use_names[] =
   "kEscalatorUse"
   "kFerryUse"
   "kFootwayUse"
+  "kLadderUse"
   "kLivingStreetUse"
   "kMountainBikeUse"
   "kOtherUse"
@@ -765,72 +770,76 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::EnumEntry TripLeg_Use_entries[] 
   { {TripLeg_Use_names + 22, 7}, 51 },
   { {TripLeg_Use_names + 29, 16}, 43 },
   { {TripLeg_Use_names + 45, 12}, 9 },
-  { {TripLeg_Use_names + 57, 12}, 20 },
-  { {TripLeg_Use_names + 69, 13}, 8 },
-  { {TripLeg_Use_names + 82, 12}, 4 },
-  { {TripLeg_Use_names + 94, 20}, 52 },
-  { {TripLeg_Use_names + 114, 12}, 33 },
-  { {TripLeg_Use_names + 126, 19}, 7 },
-  { {TripLeg_Use_names + 145, 13}, 34 },
-  { {TripLeg_Use_names + 158, 9}, 41 },
-  { {TripLeg_Use_names + 167, 11}, 25 },
-  { {TripLeg_Use_names + 178, 16}, 10 },
-  { {TripLeg_Use_names + 194, 16}, 21 },
-  { {TripLeg_Use_names + 210, 9}, 40 },
-  { {TripLeg_Use_names + 219, 16}, 6 },
-  { {TripLeg_Use_names + 235, 8}, 27 },
-  { {TripLeg_Use_names + 243, 22}, 32 },
-  { {TripLeg_Use_names + 265, 14}, 28 },
-  { {TripLeg_Use_names + 279, 22}, 53 },
-  { {TripLeg_Use_names + 301, 13}, 42 },
-  { {TripLeg_Use_names + 314, 8}, 50 },
-  { {TripLeg_Use_names + 322, 8}, 1 },
-  { {TripLeg_Use_names + 330, 12}, 30 },
-  { {TripLeg_Use_names + 342, 8}, 0 },
-  { {TripLeg_Use_names + 350, 15}, 31 },
-  { {TripLeg_Use_names + 365, 15}, 11 },
-  { {TripLeg_Use_names + 380, 12}, 24 },
-  { {TripLeg_Use_names + 392, 9}, 26 },
-  { {TripLeg_Use_names + 401, 9}, 3 },
-  { {TripLeg_Use_names + 410, 21}, 54 },
-  { {TripLeg_Use_names + 431, 15}, 2 },
+  { {TripLeg_Use_names + 57, 15}, 12 },
+  { {TripLeg_Use_names + 72, 12}, 20 },
+  { {TripLeg_Use_names + 84, 13}, 8 },
+  { {TripLeg_Use_names + 97, 12}, 4 },
+  { {TripLeg_Use_names + 109, 20}, 52 },
+  { {TripLeg_Use_names + 129, 12}, 33 },
+  { {TripLeg_Use_names + 141, 19}, 7 },
+  { {TripLeg_Use_names + 160, 13}, 34 },
+  { {TripLeg_Use_names + 173, 9}, 41 },
+  { {TripLeg_Use_names + 182, 11}, 25 },
+  { {TripLeg_Use_names + 193, 10}, 36 },
+  { {TripLeg_Use_names + 203, 16}, 10 },
+  { {TripLeg_Use_names + 219, 16}, 21 },
+  { {TripLeg_Use_names + 235, 9}, 40 },
+  { {TripLeg_Use_names + 244, 16}, 6 },
+  { {TripLeg_Use_names + 260, 8}, 27 },
+  { {TripLeg_Use_names + 268, 22}, 32 },
+  { {TripLeg_Use_names + 290, 14}, 28 },
+  { {TripLeg_Use_names + 304, 22}, 53 },
+  { {TripLeg_Use_names + 326, 13}, 42 },
+  { {TripLeg_Use_names + 339, 8}, 50 },
+  { {TripLeg_Use_names + 347, 8}, 1 },
+  { {TripLeg_Use_names + 355, 12}, 30 },
+  { {TripLeg_Use_names + 367, 8}, 0 },
+  { {TripLeg_Use_names + 375, 15}, 31 },
+  { {TripLeg_Use_names + 390, 15}, 11 },
+  { {TripLeg_Use_names + 405, 12}, 24 },
+  { {TripLeg_Use_names + 417, 9}, 26 },
+  { {TripLeg_Use_names + 426, 9}, 3 },
+  { {TripLeg_Use_names + 435, 21}, 54 },
+  { {TripLeg_Use_names + 456, 15}, 2 },
 };
 
 static const int TripLeg_Use_entries_by_number[] = {
-  26, // 0 -> kRoadUse
-  24, // 1 -> kRampUse
-  33, // 2 -> kTurnChannelUse
-  31, // 3 -> kTrackUse
-  7, // 4 -> kDrivewayUse
+  28, // 0 -> kRoadUse
+  26, // 1 -> kRampUse
+  35, // 2 -> kTurnChannelUse
+  33, // 3 -> kTrackUse
+  8, // 4 -> kDrivewayUse
   0, // 5 -> kAlleyUse
-  17, // 6 -> kParkingAisleUse
-  10, // 7 -> kEmergencyAccessUse
-  6, // 8 -> kDriveThruUse
+  19, // 6 -> kParkingAisleUse
+  11, // 7 -> kEmergencyAccessUse
+  7, // 8 -> kDriveThruUse
   4, // 9 -> kCuldesacUse
-  14, // 10 -> kLivingStreetUse
-  28, // 11 -> kServiceRoadUse
-  5, // 20 -> kCyclewayUse
-  15, // 21 -> kMountainBikeUse
-  29, // 24 -> kSidewalkUse
-  13, // 25 -> kFootwayUse
-  30, // 26 -> kStepsUse
-  18, // 27 -> kPathUse
-  20, // 28 -> kPedestrianUse
+  16, // 10 -> kLivingStreetUse
+  30, // 11 -> kServiceRoadUse
+  5, // 12 -> kCycleStreetUse
+  6, // 20 -> kCyclewayUse
+  17, // 21 -> kMountainBikeUse
+  31, // 24 -> kSidewalkUse
+  14, // 25 -> kFootwayUse
+  32, // 26 -> kStepsUse
+  20, // 27 -> kPathUse
+  22, // 28 -> kPedestrianUse
   1, // 29 -> kBridlewayUse
-  25, // 30 -> kRestAreaUse
-  27, // 31 -> kServiceAreaUse
-  19, // 32 -> kPedestrianCrossingUse
-  9, // 33 -> kElevatorUse
-  11, // 34 -> kEscalatorUse
-  16, // 40 -> kOtherUse
-  12, // 41 -> kFerryUse
-  22, // 42 -> kRailFerryUse
+  27, // 30 -> kRestAreaUse
+  29, // 31 -> kServiceAreaUse
+  21, // 32 -> kPedestrianCrossingUse
+  10, // 33 -> kElevatorUse
+  12, // 34 -> kEscalatorUse
+  15, // 36 -> kLadderUse
+  18, // 40 -> kOtherUse
+  13, // 41 -> kFerryUse
+  24, // 42 -> kRailFerryUse
   3, // 43 -> kConstructionUse
-  23, // 50 -> kRailUse
+  25, // 50 -> kRailUse
   2, // 51 -> kBusUse
-  8, // 52 -> kEgressConnectionUse
-  21, // 53 -> kPlatformConnectionUse
-  32, // 54 -> kTransitConnectionUse
+  9, // 52 -> kEgressConnectionUse
+  23, // 53 -> kPlatformConnectionUse
+  34, // 54 -> kTransitConnectionUse
 };
 
 const std::string& TripLeg_Use_Name(
@@ -839,12 +848,12 @@ const std::string& TripLeg_Use_Name(
       ::PROTOBUF_NAMESPACE_ID::internal::InitializeEnumStrings(
           TripLeg_Use_entries,
           TripLeg_Use_entries_by_number,
-          34, TripLeg_Use_strings);
+          36, TripLeg_Use_strings);
   (void) dummy;
   int idx = ::PROTOBUF_NAMESPACE_ID::internal::LookUpEnumName(
       TripLeg_Use_entries,
       TripLeg_Use_entries_by_number,
-      34, value);
+      36, value);
   return idx == -1 ? ::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString() :
                      TripLeg_Use_strings[idx].get();
 }
@@ -852,7 +861,7 @@ bool TripLeg_Use_Parse(
     ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, TripLeg_Use* value) {
   int int_value;
   bool success = ::PROTOBUF_NAMESPACE_ID::internal::LookUpEnumValue(
-      TripLeg_Use_entries, 34, name, &int_value);
+      TripLeg_Use_entries, 36, name, &int_value);
   if (success) {
     *value = static_cast<TripLeg_Use>(int_value);
   }
@@ -871,6 +880,7 @@ constexpr TripLeg_Use TripLeg::kDriveThruUse;
 constexpr TripLeg_Use TripLeg::kCuldesacUse;
 constexpr TripLeg_Use TripLeg::kLivingStreetUse;
 constexpr TripLeg_Use TripLeg::kServiceRoadUse;
+constexpr TripLeg_Use TripLeg::kCycleStreetUse;
 constexpr TripLeg_Use TripLeg::kCyclewayUse;
 constexpr TripLeg_Use TripLeg::kMountainBikeUse;
 constexpr TripLeg_Use TripLeg::kSidewalkUse;
@@ -882,6 +892,7 @@ constexpr TripLeg_Use TripLeg::kBridlewayUse;
 constexpr TripLeg_Use TripLeg::kPedestrianCrossingUse;
 constexpr TripLeg_Use TripLeg::kElevatorUse;
 constexpr TripLeg_Use TripLeg::kEscalatorUse;
+constexpr TripLeg_Use TripLeg::kLadderUse;
 constexpr TripLeg_Use TripLeg::kRestAreaUse;
 constexpr TripLeg_Use TripLeg::kServiceAreaUse;
 constexpr TripLeg_Use TripLeg::kOtherUse;
@@ -6599,6 +6610,16 @@ TripLeg_Node::TripLeg_Node(const TripLeg_Node& from)
   ::memcpy(&admin_index_, &from.admin_index_,
     static_cast<size_t>(reinterpret_cast<char*>(&traffic_signal_) -
     reinterpret_cast<char*>(&admin_index_)) + sizeof(traffic_signal_));
+  clear_has_has_stop_impact();
+  switch (from.has_stop_impact_case()) {
+    case kStopImpact: {
+      _internal_set_stop_impact(from._internal_stop_impact());
+      break;
+    }
+    case HAS_STOP_IMPACT_NOT_SET: {
+      break;
+    }
+  }
   // @@protoc_insertion_point(copy_constructor:valhalla.TripLeg.Node)
 }
 
@@ -6611,6 +6632,7 @@ time_zone_.InitDefault();
     reinterpret_cast<char*>(&edge_) - reinterpret_cast<char*>(this)),
     0, static_cast<size_t>(reinterpret_cast<char*>(&traffic_signal_) -
     reinterpret_cast<char*>(&edge_)) + sizeof(traffic_signal_));
+clear_has_has_stop_impact();
 }
 
 TripLeg_Node::~TripLeg_Node() {
@@ -6631,11 +6653,29 @@ inline void TripLeg_Node::SharedDtor() {
   if (this != internal_default_instance()) delete transit_egress_info_;
   if (this != internal_default_instance()) delete cost_;
   if (this != internal_default_instance()) delete bss_info_;
+  if (has_has_stop_impact()) {
+    clear_has_stop_impact();
+  }
 }
 
 void TripLeg_Node::SetCachedSize(int size) const {
   _cached_size_.Set(size);
 }
+
+void TripLeg_Node::clear_has_stop_impact() {
+// @@protoc_insertion_point(one_of_clear_start:valhalla.TripLeg.Node)
+  switch (has_stop_impact_case()) {
+    case kStopImpact: {
+      // No need to clear
+      break;
+    }
+    case HAS_STOP_IMPACT_NOT_SET: {
+      break;
+    }
+  }
+  _oneof_case_[0] = HAS_STOP_IMPACT_NOT_SET;
+}
+
 
 void TripLeg_Node::Clear() {
 // @@protoc_insertion_point(message_clear_start:valhalla.TripLeg.Node)
@@ -6673,6 +6713,7 @@ void TripLeg_Node::Clear() {
   ::memset(&admin_index_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&traffic_signal_) -
       reinterpret_cast<char*>(&admin_index_)) + sizeof(traffic_signal_));
+  clear_has_stop_impact();
   _internal_metadata_.Clear<std::string>();
 }
 
@@ -6799,6 +6840,14 @@ const char* TripLeg_Node::_InternalParse(const char* ptr, ::_pbi::ParseContext* 
         } else
           goto handle_unusual;
         continue;
+      // uint32 stop_impact = 22;
+      case 22:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 176)) {
+          _internal_set_stop_impact(::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr));
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -6921,6 +6970,12 @@ uint8_t* TripLeg_Node::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteBoolToArray(21, this->_internal_traffic_signal(), target);
   }
 
+  // uint32 stop_impact = 22;
+  if (_internal_has_stop_impact()) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(22, this->_internal_stop_impact(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = stream->WriteRaw(_internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).data(),
         static_cast<int>(_internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).size()), target);
@@ -7021,6 +7076,18 @@ size_t TripLeg_Node::ByteSizeLong() const {
     total_size += 2 + 1;
   }
 
+  switch (has_stop_impact_case()) {
+    // uint32 stop_impact = 22;
+    case kStopImpact: {
+      total_size += 2 +
+        ::_pbi::WireFormatLite::UInt32Size(
+          this->_internal_stop_impact());
+      break;
+    }
+    case HAS_STOP_IMPACT_NOT_SET: {
+      break;
+    }
+  }
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     total_size += _internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).size();
   }
@@ -7076,6 +7143,15 @@ void TripLeg_Node::MergeFrom(const TripLeg_Node& from) {
   if (from._internal_traffic_signal() != 0) {
     _internal_set_traffic_signal(from._internal_traffic_signal());
   }
+  switch (from.has_stop_impact_case()) {
+    case kStopImpact: {
+      _internal_set_stop_impact(from._internal_stop_impact());
+      break;
+    }
+    case HAS_STOP_IMPACT_NOT_SET: {
+      break;
+    }
+  }
   _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
 }
 
@@ -7107,6 +7183,8 @@ void TripLeg_Node::InternalSwap(TripLeg_Node* other) {
       - PROTOBUF_FIELD_OFFSET(TripLeg_Node, edge_)>(
           reinterpret_cast<char*>(&edge_),
           reinterpret_cast<char*>(&other->edge_));
+  swap(has_stop_impact_, other->has_stop_impact_);
+  swap(_oneof_case_[0], other->_oneof_case_[0]);
 }
 
 std::string TripLeg_Node::GetTypeName() const {

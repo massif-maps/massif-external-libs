@@ -67,6 +67,7 @@ PROTOBUF_CONSTEXPR SearchFilter::SearchFilter(
   , exclude_ramp_(false)
   , exclude_toll_(false)
   , exclude_ferry_(false)
+  , exclude_restricted_(false)
   , _oneof_case_{}{}
 struct SearchFilterDefaultTypeInternal {
   PROTOBUF_CONSTEXPR SearchFilterDefaultTypeInternal()
@@ -2551,8 +2552,8 @@ SearchFilter::SearchFilter(const SearchFilter& from)
   : ::PROTOBUF_NAMESPACE_ID::MessageLite() {
   _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
   ::memcpy(&exclude_tunnel_, &from.exclude_tunnel_,
-    static_cast<size_t>(reinterpret_cast<char*>(&exclude_ferry_) -
-    reinterpret_cast<char*>(&exclude_tunnel_)) + sizeof(exclude_ferry_));
+    static_cast<size_t>(reinterpret_cast<char*>(&exclude_restricted_) -
+    reinterpret_cast<char*>(&exclude_tunnel_)) + sizeof(exclude_restricted_));
   clear_has_has_min_road_class();
   switch (from.has_min_road_class_case()) {
     case kMinRoadClass: {
@@ -2593,18 +2594,29 @@ SearchFilter::SearchFilter(const SearchFilter& from)
       break;
     }
   }
+  clear_has_has_exclude_steps();
+  switch (from.has_exclude_steps_case()) {
+    case kExcludeSteps: {
+      _internal_set_exclude_steps(from._internal_exclude_steps());
+      break;
+    }
+    case HAS_EXCLUDE_STEPS_NOT_SET: {
+      break;
+    }
+  }
   // @@protoc_insertion_point(copy_constructor:valhalla.SearchFilter)
 }
 
 inline void SearchFilter::SharedCtor() {
 ::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
     reinterpret_cast<char*>(&exclude_tunnel_) - reinterpret_cast<char*>(this)),
-    0, static_cast<size_t>(reinterpret_cast<char*>(&exclude_ferry_) -
-    reinterpret_cast<char*>(&exclude_tunnel_)) + sizeof(exclude_ferry_));
+    0, static_cast<size_t>(reinterpret_cast<char*>(&exclude_restricted_) -
+    reinterpret_cast<char*>(&exclude_tunnel_)) + sizeof(exclude_restricted_));
 clear_has_has_min_road_class();
 clear_has_has_max_road_class();
 clear_has_has_exclude_closures();
 clear_has_has_level();
+clear_has_has_exclude_steps();
 }
 
 SearchFilter::~SearchFilter() {
@@ -2629,6 +2641,9 @@ inline void SearchFilter::SharedDtor() {
   }
   if (has_has_level()) {
     clear_has_level();
+  }
+  if (has_has_exclude_steps()) {
+    clear_has_exclude_steps();
   }
 }
 
@@ -2692,6 +2707,20 @@ void SearchFilter::clear_has_level() {
   _oneof_case_[3] = HAS_LEVEL_NOT_SET;
 }
 
+void SearchFilter::clear_has_exclude_steps() {
+// @@protoc_insertion_point(one_of_clear_start:valhalla.SearchFilter)
+  switch (has_exclude_steps_case()) {
+    case kExcludeSteps: {
+      // No need to clear
+      break;
+    }
+    case HAS_EXCLUDE_STEPS_NOT_SET: {
+      break;
+    }
+  }
+  _oneof_case_[4] = HAS_EXCLUDE_STEPS_NOT_SET;
+}
+
 
 void SearchFilter::Clear() {
 // @@protoc_insertion_point(message_clear_start:valhalla.SearchFilter)
@@ -2700,12 +2729,13 @@ void SearchFilter::Clear() {
   (void) cached_has_bits;
 
   ::memset(&exclude_tunnel_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&exclude_ferry_) -
-      reinterpret_cast<char*>(&exclude_tunnel_)) + sizeof(exclude_ferry_));
+      reinterpret_cast<char*>(&exclude_restricted_) -
+      reinterpret_cast<char*>(&exclude_tunnel_)) + sizeof(exclude_restricted_));
   clear_has_min_road_class();
   clear_has_max_road_class();
   clear_has_exclude_closures();
   clear_has_level();
+  clear_has_exclude_steps();
   _internal_metadata_.Clear<std::string>();
 }
 
@@ -2786,6 +2816,22 @@ const char* SearchFilter::_InternalParse(const char* ptr, ::_pbi::ParseContext* 
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 77)) {
           _internal_set_level(::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr));
           ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool exclude_steps = 10;
+      case 10:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 80)) {
+          _internal_set_exclude_steps(::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr));
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool exclude_restricted = 11;
+      case 11:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 88)) {
+          exclude_restricted_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
         } else
           goto handle_unusual;
         continue;
@@ -2874,6 +2920,18 @@ uint8_t* SearchFilter::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteFloatToArray(9, this->_internal_level(), target);
   }
 
+  // bool exclude_steps = 10;
+  if (_internal_has_exclude_steps()) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(10, this->_internal_exclude_steps(), target);
+  }
+
+  // bool exclude_restricted = 11;
+  if (this->_internal_exclude_restricted() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(11, this->_internal_exclude_restricted(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = stream->WriteRaw(_internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).data(),
         static_cast<int>(_internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).size()), target);
@@ -2912,6 +2970,11 @@ size_t SearchFilter::ByteSizeLong() const {
 
   // bool exclude_ferry = 8;
   if (this->_internal_exclude_ferry() != 0) {
+    total_size += 1 + 1;
+  }
+
+  // bool exclude_restricted = 11;
+  if (this->_internal_exclude_restricted() != 0) {
     total_size += 1 + 1;
   }
 
@@ -2957,6 +3020,16 @@ size_t SearchFilter::ByteSizeLong() const {
       break;
     }
   }
+  switch (has_exclude_steps_case()) {
+    // bool exclude_steps = 10;
+    case kExcludeSteps: {
+      total_size += 1 + 1;
+      break;
+    }
+    case HAS_EXCLUDE_STEPS_NOT_SET: {
+      break;
+    }
+  }
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     total_size += _internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).size();
   }
@@ -2991,6 +3064,9 @@ void SearchFilter::MergeFrom(const SearchFilter& from) {
   }
   if (from._internal_exclude_ferry() != 0) {
     _internal_set_exclude_ferry(from._internal_exclude_ferry());
+  }
+  if (from._internal_exclude_restricted() != 0) {
+    _internal_set_exclude_restricted(from._internal_exclude_restricted());
   }
   switch (from.has_min_road_class_case()) {
     case kMinRoadClass: {
@@ -3028,6 +3104,15 @@ void SearchFilter::MergeFrom(const SearchFilter& from) {
       break;
     }
   }
+  switch (from.has_exclude_steps_case()) {
+    case kExcludeSteps: {
+      _internal_set_exclude_steps(from._internal_exclude_steps());
+      break;
+    }
+    case HAS_EXCLUDE_STEPS_NOT_SET: {
+      break;
+    }
+  }
   _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
 }
 
@@ -3046,8 +3131,8 @@ void SearchFilter::InternalSwap(SearchFilter* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(SearchFilter, exclude_ferry_)
-      + sizeof(SearchFilter::exclude_ferry_)
+      PROTOBUF_FIELD_OFFSET(SearchFilter, exclude_restricted_)
+      + sizeof(SearchFilter::exclude_restricted_)
       - PROTOBUF_FIELD_OFFSET(SearchFilter, exclude_tunnel_)>(
           reinterpret_cast<char*>(&exclude_tunnel_),
           reinterpret_cast<char*>(&other->exclude_tunnel_));
@@ -3055,10 +3140,12 @@ void SearchFilter::InternalSwap(SearchFilter* other) {
   swap(has_max_road_class_, other->has_max_road_class_);
   swap(has_exclude_closures_, other->has_exclude_closures_);
   swap(has_level_, other->has_level_);
+  swap(has_exclude_steps_, other->has_exclude_steps_);
   swap(_oneof_case_[0], other->_oneof_case_[0]);
   swap(_oneof_case_[1], other->_oneof_case_[1]);
   swap(_oneof_case_[2], other->_oneof_case_[2]);
   swap(_oneof_case_[3], other->_oneof_case_[3]);
+  swap(_oneof_case_[4], other->_oneof_case_[4]);
 }
 
 std::string SearchFilter::GetTypeName() const {

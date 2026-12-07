@@ -223,6 +223,7 @@ class Matrix final :
     kBeginLonFieldNumber = 15,
     kEndLatFieldNumber = 16,
     kEndLonFieldNumber = 17,
+    kCostsFieldNumber = 18,
     kAlgorithmFieldNumber = 7,
   };
   // repeated uint32 distances = 2;
@@ -563,6 +564,28 @@ class Matrix final :
   ::PROTOBUF_NAMESPACE_ID::RepeatedField< double >*
       mutable_end_lon();
 
+  // repeated float costs = 18;
+  int costs_size() const;
+  private:
+  int _internal_costs_size() const;
+  public:
+  void clear_costs();
+  private:
+  float _internal_costs(int index) const;
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< float >&
+      _internal_costs() const;
+  void _internal_add_costs(float value);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< float >*
+      _internal_mutable_costs();
+  public:
+  float costs(int index) const;
+  void set_costs(int index, float value);
+  void add_costs(float value);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< float >&
+      costs() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< float >*
+      mutable_costs();
+
   // .valhalla.Matrix.Algorithm algorithm = 7;
   void clear_algorithm();
   ::valhalla::Matrix_Algorithm algorithm() const;
@@ -597,6 +620,7 @@ class Matrix final :
   ::PROTOBUF_NAMESPACE_ID::RepeatedField< double > begin_lon_;
   ::PROTOBUF_NAMESPACE_ID::RepeatedField< double > end_lat_;
   ::PROTOBUF_NAMESPACE_ID::RepeatedField< double > end_lon_;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< float > costs_;
   int algorithm_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_matrix_2eproto;
@@ -1447,6 +1471,53 @@ inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< double >*
 Matrix::mutable_end_lon() {
   // @@protoc_insertion_point(field_mutable_list:valhalla.Matrix.end_lon)
   return _internal_mutable_end_lon();
+}
+
+// repeated float costs = 18;
+inline int Matrix::_internal_costs_size() const {
+  return costs_.size();
+}
+inline int Matrix::costs_size() const {
+  return _internal_costs_size();
+}
+inline void Matrix::clear_costs() {
+  costs_.Clear();
+}
+inline float Matrix::_internal_costs(int index) const {
+  return costs_.Get(index);
+}
+inline float Matrix::costs(int index) const {
+  // @@protoc_insertion_point(field_get:valhalla.Matrix.costs)
+  return _internal_costs(index);
+}
+inline void Matrix::set_costs(int index, float value) {
+  costs_.Set(index, value);
+  // @@protoc_insertion_point(field_set:valhalla.Matrix.costs)
+}
+inline void Matrix::_internal_add_costs(float value) {
+  costs_.Add(value);
+}
+inline void Matrix::add_costs(float value) {
+  _internal_add_costs(value);
+  // @@protoc_insertion_point(field_add:valhalla.Matrix.costs)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< float >&
+Matrix::_internal_costs() const {
+  return costs_;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< float >&
+Matrix::costs() const {
+  // @@protoc_insertion_point(field_list:valhalla.Matrix.costs)
+  return _internal_costs();
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< float >*
+Matrix::_internal_mutable_costs() {
+  return &costs_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< float >*
+Matrix::mutable_costs() {
+  // @@protoc_insertion_point(field_mutable_list:valhalla.Matrix.costs)
+  return _internal_mutable_costs();
 }
 
 #ifdef __GNUC__

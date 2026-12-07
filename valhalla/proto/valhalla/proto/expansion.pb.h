@@ -412,6 +412,7 @@ class Expansion final :
     kExpansionTypeFieldNumber = 8,
     kFlowSourcesFieldNumber = 9,
     kTravelModesFieldNumber = 10,
+    kExpansionIndexFieldNumber = 11,
   };
   // repeated uint32 costs = 1 [packed = true];
   int costs_size() const;
@@ -614,6 +615,28 @@ class Expansion final :
   const ::PROTOBUF_NAMESPACE_ID::RepeatedField<int>& travel_modes() const;
   ::PROTOBUF_NAMESPACE_ID::RepeatedField<int>* mutable_travel_modes();
 
+  // repeated uint32 expansion_index = 11 [packed = true];
+  int expansion_index_size() const;
+  private:
+  int _internal_expansion_index_size() const;
+  public:
+  void clear_expansion_index();
+  private:
+  uint32_t _internal_expansion_index(int index) const;
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+      _internal_expansion_index() const;
+  void _internal_add_expansion_index(uint32_t value);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+      _internal_mutable_expansion_index();
+  public:
+  uint32_t expansion_index(int index) const;
+  void set_expansion_index(int index, uint32_t value);
+  void add_expansion_index(uint32_t value);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+      expansion_index() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+      mutable_expansion_index();
+
   // @@protoc_insertion_point(class_scope:valhalla.Expansion)
  private:
   class _Internal;
@@ -640,6 +663,8 @@ class Expansion final :
   mutable std::atomic<int> _flow_sources_cached_byte_size_;
   ::PROTOBUF_NAMESPACE_ID::RepeatedField<int> travel_modes_;
   mutable std::atomic<int> _travel_modes_cached_byte_size_;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t > expansion_index_;
+  mutable std::atomic<int> _expansion_index_cached_byte_size_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_expansion_2eproto;
 };
@@ -1154,6 +1179,53 @@ inline ::PROTOBUF_NAMESPACE_ID::RepeatedField<int>*
 Expansion::mutable_travel_modes() {
   // @@protoc_insertion_point(field_mutable_list:valhalla.Expansion.travel_modes)
   return _internal_mutable_travel_modes();
+}
+
+// repeated uint32 expansion_index = 11 [packed = true];
+inline int Expansion::_internal_expansion_index_size() const {
+  return expansion_index_.size();
+}
+inline int Expansion::expansion_index_size() const {
+  return _internal_expansion_index_size();
+}
+inline void Expansion::clear_expansion_index() {
+  expansion_index_.Clear();
+}
+inline uint32_t Expansion::_internal_expansion_index(int index) const {
+  return expansion_index_.Get(index);
+}
+inline uint32_t Expansion::expansion_index(int index) const {
+  // @@protoc_insertion_point(field_get:valhalla.Expansion.expansion_index)
+  return _internal_expansion_index(index);
+}
+inline void Expansion::set_expansion_index(int index, uint32_t value) {
+  expansion_index_.Set(index, value);
+  // @@protoc_insertion_point(field_set:valhalla.Expansion.expansion_index)
+}
+inline void Expansion::_internal_add_expansion_index(uint32_t value) {
+  expansion_index_.Add(value);
+}
+inline void Expansion::add_expansion_index(uint32_t value) {
+  _internal_add_expansion_index(value);
+  // @@protoc_insertion_point(field_add:valhalla.Expansion.expansion_index)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+Expansion::_internal_expansion_index() const {
+  return expansion_index_;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+Expansion::expansion_index() const {
+  // @@protoc_insertion_point(field_list:valhalla.Expansion.expansion_index)
+  return _internal_expansion_index();
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+Expansion::_internal_mutable_expansion_index() {
+  return &expansion_index_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+Expansion::mutable_expansion_index() {
+  // @@protoc_insertion_point(field_mutable_list:valhalla.Expansion.expansion_index)
+  return _internal_mutable_expansion_index();
 }
 
 #ifdef __GNUC__

@@ -1199,6 +1199,11 @@ class SearchFilter final :
     HAS_LEVEL_NOT_SET = 0,
   };
 
+  enum HasExcludeStepsCase {
+    kExcludeSteps = 10,
+    HAS_EXCLUDE_STEPS_NOT_SET = 0,
+  };
+
   static inline const SearchFilter* internal_default_instance() {
     return reinterpret_cast<const SearchFilter*>(
                &_SearchFilter_default_instance_);
@@ -1273,10 +1278,12 @@ class SearchFilter final :
     kExcludeRampFieldNumber = 5,
     kExcludeTollFieldNumber = 7,
     kExcludeFerryFieldNumber = 8,
+    kExcludeRestrictedFieldNumber = 11,
     kMinRoadClassFieldNumber = 1,
     kMaxRoadClassFieldNumber = 2,
     kExcludeClosuresFieldNumber = 6,
     kLevelFieldNumber = 9,
+    kExcludeStepsFieldNumber = 10,
   };
   // bool exclude_tunnel = 3;
   void clear_exclude_tunnel();
@@ -1321,6 +1328,15 @@ class SearchFilter final :
   private:
   bool _internal_exclude_ferry() const;
   void _internal_set_exclude_ferry(bool value);
+  public:
+
+  // bool exclude_restricted = 11;
+  void clear_exclude_restricted();
+  bool exclude_restricted() const;
+  void set_exclude_restricted(bool value);
+  private:
+  bool _internal_exclude_restricted() const;
+  void _internal_set_exclude_restricted(bool value);
   public:
 
   // .valhalla.RoadClass min_road_class = 1;
@@ -1375,6 +1391,19 @@ class SearchFilter final :
   void _internal_set_level(float value);
   public:
 
+  // bool exclude_steps = 10;
+  bool has_exclude_steps() const;
+  private:
+  bool _internal_has_exclude_steps() const;
+  public:
+  void clear_exclude_steps();
+  bool exclude_steps() const;
+  void set_exclude_steps(bool value);
+  private:
+  bool _internal_exclude_steps() const;
+  void _internal_set_exclude_steps(bool value);
+  public:
+
   void clear_has_min_road_class();
   HasMinRoadClassCase has_min_road_class_case() const;
   void clear_has_max_road_class();
@@ -1383,6 +1412,8 @@ class SearchFilter final :
   HasExcludeClosuresCase has_exclude_closures_case() const;
   void clear_has_level();
   HasLevelCase has_level_case() const;
+  void clear_has_exclude_steps();
+  HasExcludeStepsCase has_exclude_steps_case() const;
   // @@protoc_insertion_point(class_scope:valhalla.SearchFilter)
  private:
   class _Internal;
@@ -1390,6 +1421,7 @@ class SearchFilter final :
   void set_has_max_road_class();
   void set_has_exclude_closures();
   void set_has_level();
+  void set_has_exclude_steps();
 
   inline bool has_has_min_road_class() const;
   inline void clear_has_has_min_road_class();
@@ -1403,6 +1435,9 @@ class SearchFilter final :
   inline bool has_has_level() const;
   inline void clear_has_has_level();
 
+  inline bool has_has_exclude_steps() const;
+  inline void clear_has_has_exclude_steps();
+
   template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
@@ -1411,6 +1446,7 @@ class SearchFilter final :
   bool exclude_ramp_;
   bool exclude_toll_;
   bool exclude_ferry_;
+  bool exclude_restricted_;
   union HasMinRoadClassUnion {
     constexpr HasMinRoadClassUnion() : _constinit_{} {}
       ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
@@ -1431,8 +1467,13 @@ class SearchFilter final :
       ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
     float level_;
   } has_level_;
+  union HasExcludeStepsUnion {
+    constexpr HasExcludeStepsUnion() : _constinit_{} {}
+      ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
+    bool exclude_steps_;
+  } has_exclude_steps_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
-  uint32_t _oneof_case_[4];
+  uint32_t _oneof_case_[5];
 
   friend struct ::TableStruct_common_2eproto;
 };
@@ -5897,6 +5938,64 @@ inline void SearchFilter::set_level(float value) {
   // @@protoc_insertion_point(field_set:valhalla.SearchFilter.level)
 }
 
+// bool exclude_steps = 10;
+inline bool SearchFilter::_internal_has_exclude_steps() const {
+  return has_exclude_steps_case() == kExcludeSteps;
+}
+inline bool SearchFilter::has_exclude_steps() const {
+  return _internal_has_exclude_steps();
+}
+inline void SearchFilter::set_has_exclude_steps() {
+  _oneof_case_[4] = kExcludeSteps;
+}
+inline void SearchFilter::clear_exclude_steps() {
+  if (_internal_has_exclude_steps()) {
+    has_exclude_steps_.exclude_steps_ = false;
+    clear_has_has_exclude_steps();
+  }
+}
+inline bool SearchFilter::_internal_exclude_steps() const {
+  if (_internal_has_exclude_steps()) {
+    return has_exclude_steps_.exclude_steps_;
+  }
+  return false;
+}
+inline void SearchFilter::_internal_set_exclude_steps(bool value) {
+  if (!_internal_has_exclude_steps()) {
+    clear_has_exclude_steps();
+    set_has_exclude_steps();
+  }
+  has_exclude_steps_.exclude_steps_ = value;
+}
+inline bool SearchFilter::exclude_steps() const {
+  // @@protoc_insertion_point(field_get:valhalla.SearchFilter.exclude_steps)
+  return _internal_exclude_steps();
+}
+inline void SearchFilter::set_exclude_steps(bool value) {
+  _internal_set_exclude_steps(value);
+  // @@protoc_insertion_point(field_set:valhalla.SearchFilter.exclude_steps)
+}
+
+// bool exclude_restricted = 11;
+inline void SearchFilter::clear_exclude_restricted() {
+  exclude_restricted_ = false;
+}
+inline bool SearchFilter::_internal_exclude_restricted() const {
+  return exclude_restricted_;
+}
+inline bool SearchFilter::exclude_restricted() const {
+  // @@protoc_insertion_point(field_get:valhalla.SearchFilter.exclude_restricted)
+  return _internal_exclude_restricted();
+}
+inline void SearchFilter::_internal_set_exclude_restricted(bool value) {
+  
+  exclude_restricted_ = value;
+}
+inline void SearchFilter::set_exclude_restricted(bool value) {
+  _internal_set_exclude_restricted(value);
+  // @@protoc_insertion_point(field_set:valhalla.SearchFilter.exclude_restricted)
+}
+
 inline bool SearchFilter::has_has_min_road_class() const {
   return has_min_road_class_case() != HAS_MIN_ROAD_CLASS_NOT_SET;
 }
@@ -5921,6 +6020,12 @@ inline bool SearchFilter::has_has_level() const {
 inline void SearchFilter::clear_has_has_level() {
   _oneof_case_[3] = HAS_LEVEL_NOT_SET;
 }
+inline bool SearchFilter::has_has_exclude_steps() const {
+  return has_exclude_steps_case() != HAS_EXCLUDE_STEPS_NOT_SET;
+}
+inline void SearchFilter::clear_has_has_exclude_steps() {
+  _oneof_case_[4] = HAS_EXCLUDE_STEPS_NOT_SET;
+}
 inline SearchFilter::HasMinRoadClassCase SearchFilter::has_min_road_class_case() const {
   return SearchFilter::HasMinRoadClassCase(_oneof_case_[0]);
 }
@@ -5932,6 +6037,9 @@ inline SearchFilter::HasExcludeClosuresCase SearchFilter::has_exclude_closures_c
 }
 inline SearchFilter::HasLevelCase SearchFilter::has_level_case() const {
   return SearchFilter::HasLevelCase(_oneof_case_[3]);
+}
+inline SearchFilter::HasExcludeStepsCase SearchFilter::has_exclude_steps_case() const {
+  return SearchFilter::HasExcludeStepsCase(_oneof_case_[4]);
 }
 // -------------------------------------------------------------------
 

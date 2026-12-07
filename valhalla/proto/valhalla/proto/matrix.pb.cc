@@ -38,6 +38,7 @@ PROTOBUF_CONSTEXPR Matrix::Matrix(
   , begin_lon_()
   , end_lat_()
   , end_lon_()
+  , costs_()
   , algorithm_(0)
 {}
 struct MatrixDefaultTypeInternal {
@@ -138,7 +139,8 @@ Matrix::Matrix(::PROTOBUF_NAMESPACE_ID::Arena* arena,
   begin_lat_(arena),
   begin_lon_(arena),
   end_lat_(arena),
-  end_lon_(arena) {
+  end_lon_(arena),
+  costs_(arena) {
   SharedCtor();
   // @@protoc_insertion_point(arena_constructor:valhalla.Matrix)
 }
@@ -158,7 +160,8 @@ Matrix::Matrix(const Matrix& from)
       begin_lat_(from.begin_lat_),
       begin_lon_(from.begin_lon_),
       end_lat_(from.end_lat_),
-      end_lon_(from.end_lon_) {
+      end_lon_(from.end_lon_),
+      costs_(from.costs_) {
   _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
   algorithm_ = from.algorithm_;
   // @@protoc_insertion_point(copy_constructor:valhalla.Matrix)
@@ -206,6 +209,7 @@ void Matrix::Clear() {
   begin_lon_.Clear();
   end_lat_.Clear();
   end_lon_.Clear();
+  costs_.Clear();
   algorithm_ = 0;
   _internal_metadata_.Clear<std::string>();
 }
@@ -406,6 +410,17 @@ const char* Matrix::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
         } else
           goto handle_unusual;
         continue;
+      // repeated float costs = 18;
+      case 18:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 146)) {
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::PackedFloatParser(_internal_mutable_costs(), ptr, ctx);
+          CHK_(ptr);
+        } else if (static_cast<uint8_t>(tag) == 149) {
+          _internal_add_costs(::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr));
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -547,6 +562,11 @@ uint8_t* Matrix::_InternalSerialize(
   // repeated double end_lon = 17;
   if (this->_internal_end_lon_size() > 0) {
     target = stream->WriteFixedPacked(17, _internal_end_lon(), target);
+  }
+
+  // repeated float costs = 18;
+  if (this->_internal_costs_size() > 0) {
+    target = stream->WriteFixedPacked(18, _internal_costs(), target);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -727,6 +747,17 @@ size_t Matrix::ByteSizeLong() const {
     total_size += data_size;
   }
 
+  // repeated float costs = 18;
+  {
+    unsigned int count = static_cast<unsigned int>(this->_internal_costs_size());
+    size_t data_size = 4UL * count;
+    if (data_size > 0) {
+      total_size += 2 +
+        ::_pbi::WireFormatLite::Int32Size(static_cast<int32_t>(data_size));
+    }
+    total_size += data_size;
+  }
+
   // .valhalla.Matrix.Algorithm algorithm = 7;
   if (this->_internal_algorithm() != 0) {
     total_size += 1 +
@@ -768,6 +799,7 @@ void Matrix::MergeFrom(const Matrix& from) {
   begin_lon_.MergeFrom(from.begin_lon_);
   end_lat_.MergeFrom(from.end_lat_);
   end_lon_.MergeFrom(from.end_lon_);
+  costs_.MergeFrom(from.costs_);
   if (from._internal_algorithm() != 0) {
     _internal_set_algorithm(from._internal_algorithm());
   }
@@ -803,6 +835,7 @@ void Matrix::InternalSwap(Matrix* other) {
   begin_lon_.InternalSwap(&other->begin_lon_);
   end_lat_.InternalSwap(&other->end_lat_);
   end_lon_.InternalSwap(&other->end_lon_);
+  costs_.InternalSwap(&other->costs_);
   swap(algorithm_, other->algorithm_);
 }
 
