@@ -89,6 +89,9 @@ extern PbfFieldSelectorDefaultTypeInternal _PbfFieldSelector_default_instance_;
 class Ring;
 struct RingDefaultTypeInternal;
 extern RingDefaultTypeInternal _Ring_default_instance_;
+class RoundTripOptions;
+struct RoundTripOptionsDefaultTypeInternal;
+extern RoundTripOptionsDefaultTypeInternal _RoundTripOptions_default_instance_;
 class Tile;
 struct TileDefaultTypeInternal;
 extern TileDefaultTypeInternal _Tile_default_instance_;
@@ -111,6 +114,7 @@ template<> ::valhalla::Options_CostingsEntry_DoNotUse* Arena::CreateMaybeMessage
 template<> ::valhalla::Options_CustomLocalesEntry_DoNotUse* Arena::CreateMaybeMessage<::valhalla::Options_CustomLocalesEntry_DoNotUse>(Arena*);
 template<> ::valhalla::PbfFieldSelector* Arena::CreateMaybeMessage<::valhalla::PbfFieldSelector>(Arena*);
 template<> ::valhalla::Ring* Arena::CreateMaybeMessage<::valhalla::Ring>(Arena*);
+template<> ::valhalla::RoundTripOptions* Arena::CreateMaybeMessage<::valhalla::RoundTripOptions>(Arena*);
 template<> ::valhalla::Tile* Arena::CreateMaybeMessage<::valhalla::Tile>(Arena*);
 template<> ::valhalla::TileOptions* Arena::CreateMaybeMessage<::valhalla::TileOptions>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
@@ -209,12 +213,13 @@ enum Options_Action : int {
   Options_Action_centroid = 11,
   Options_Action_status = 12,
   Options_Action_tile = 13,
+  Options_Action_round_trip = 14,
   Options_Action_Options_Action_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
   Options_Action_Options_Action_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
 };
 bool Options_Action_IsValid(int value);
 constexpr Options_Action Options_Action_Action_MIN = Options_Action_no_action;
-constexpr Options_Action Options_Action_Action_MAX = Options_Action_tile;
+constexpr Options_Action Options_Action_Action_MAX = Options_Action_round_trip;
 constexpr int Options_Action_Action_ARRAYSIZE = Options_Action_Action_MAX + 1;
 
 const std::string& Options_Action_Name(Options_Action value);
@@ -2313,6 +2318,11 @@ class Costing_Options final :
     HAS_NON_NETWORK_PENALTY_NOT_SET = 0,
   };
 
+  enum HasUnpavedPreferenceCase {
+    kUnpavedPreference = 201,
+    HAS_UNPAVED_PREFERENCE_NOT_SET = 0,
+  };
+
   static inline const Costing_Options* internal_default_instance() {
     return reinterpret_cast<const Costing_Options*>(
                &_Costing_Options_default_instance_);
@@ -2483,6 +2493,7 @@ class Costing_Options final :
     kStepsFactorFieldNumber = 99,
     kUseCurvatureFieldNumber = 100,
     kNonNetworkPenaltyFieldNumber = 200,
+    kUnpavedPreferenceFieldNumber = 201,
   };
   // repeated string filter_stop_ids = 50;
   int filter_stop_ids_size() const;
@@ -3728,6 +3739,19 @@ class Costing_Options final :
   void _internal_set_non_network_penalty(float value);
   public:
 
+  // float unpaved_preference = 201;
+  bool has_unpaved_preference() const;
+  private:
+  bool _internal_has_unpaved_preference() const;
+  public:
+  void clear_unpaved_preference();
+  float unpaved_preference() const;
+  void set_unpaved_preference(float value);
+  private:
+  float _internal_unpaved_preference() const;
+  void _internal_set_unpaved_preference(float value);
+  public:
+
   void clear_has_maneuver_penalty();
   HasManeuverPenaltyCase has_maneuver_penalty_case() const;
   void clear_has_destination_only_penalty();
@@ -3862,6 +3886,8 @@ class Costing_Options final :
   HasUseCurvatureCase has_use_curvature_case() const;
   void clear_has_non_network_penalty();
   HasNonNetworkPenaltyCase has_non_network_penalty_case() const;
+  void clear_has_unpaved_preference();
+  HasUnpavedPreferenceCase has_unpaved_preference_case() const;
   // @@protoc_insertion_point(class_scope:valhalla.Costing.Options)
  private:
   class _Internal;
@@ -3932,6 +3958,7 @@ class Costing_Options final :
   void set_has_steps_factor();
   void set_has_use_curvature();
   void set_has_non_network_penalty();
+  void set_has_unpaved_preference();
 
   inline bool has_has_maneuver_penalty() const;
   inline void clear_has_has_maneuver_penalty();
@@ -4133,6 +4160,9 @@ class Costing_Options final :
 
   inline bool has_has_non_network_penalty() const;
   inline void clear_has_has_non_network_penalty();
+
+  inline bool has_has_unpaved_preference() const;
+  inline void clear_has_has_unpaved_preference();
 
   template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
@@ -4509,8 +4539,13 @@ class Costing_Options final :
       ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
     float non_network_penalty_;
   } has_non_network_penalty_;
+  union HasUnpavedPreferenceUnion {
+    constexpr HasUnpavedPreferenceUnion() : _constinit_{} {}
+      ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
+    float unpaved_preference_;
+  } has_unpaved_preference_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
-  uint32_t _oneof_case_[67];
+  uint32_t _oneof_case_[68];
 
   friend struct ::TableStruct_options_2eproto;
 };
@@ -4973,6 +5008,348 @@ class LinearFeatureCost final :
 };
 // -------------------------------------------------------------------
 
+class RoundTripOptions final :
+    public ::PROTOBUF_NAMESPACE_ID::MessageLite /* @@protoc_insertion_point(class_definition:valhalla.RoundTripOptions) */ {
+ public:
+  inline RoundTripOptions() : RoundTripOptions(nullptr) {}
+  ~RoundTripOptions() override;
+  explicit PROTOBUF_CONSTEXPR RoundTripOptions(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  RoundTripOptions(const RoundTripOptions& from);
+  RoundTripOptions(RoundTripOptions&& from) noexcept
+    : RoundTripOptions() {
+    *this = ::std::move(from);
+  }
+
+  inline RoundTripOptions& operator=(const RoundTripOptions& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline RoundTripOptions& operator=(RoundTripOptions&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const RoundTripOptions& default_instance() {
+    return *internal_default_instance();
+  }
+  enum HasLengthToleranceCase {
+    kLengthTolerance = 2,
+    HAS_LENGTH_TOLERANCE_NOT_SET = 0,
+  };
+
+  enum HasCandidatesCase {
+    kCandidates = 3,
+    HAS_CANDIDATES_NOT_SET = 0,
+  };
+
+  enum HasElevationGainToleranceCase {
+    kElevationGainTolerance = 6,
+    HAS_ELEVATION_GAIN_TOLERANCE_NOT_SET = 0,
+  };
+
+  enum HasMaxOverlapCase {
+    kMaxOverlap = 7,
+    HAS_MAX_OVERLAP_NOT_SET = 0,
+  };
+
+  enum HasHeadingCase {
+    kHeading = 8,
+    HAS_HEADING_NOT_SET = 0,
+  };
+
+  enum HasAvoidDefectsCase {
+    kAvoidDefects = 10,
+    HAS_AVOID_DEFECTS_NOT_SET = 0,
+  };
+
+  static inline const RoundTripOptions* internal_default_instance() {
+    return reinterpret_cast<const RoundTripOptions*>(
+               &_RoundTripOptions_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    13;
+
+  friend void swap(RoundTripOptions& a, RoundTripOptions& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(RoundTripOptions* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(RoundTripOptions* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  RoundTripOptions* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<RoundTripOptions>(arena);
+  }
+  void CheckTypeAndMergeFrom(const ::PROTOBUF_NAMESPACE_ID::MessageLite& from)  final;
+  void CopyFrom(const RoundTripOptions& from);
+  void MergeFrom(const RoundTripOptions& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  void InternalSwap(RoundTripOptions* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "valhalla.RoundTripOptions";
+  }
+  protected:
+  explicit RoundTripOptions(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  std::string GetTypeName() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kLengthFieldNumber = 1,
+    kSeedFieldNumber = 4,
+    kElevationGainFieldNumber = 5,
+    kApproachFieldNumber = 9,
+    kLengthToleranceFieldNumber = 2,
+    kCandidatesFieldNumber = 3,
+    kElevationGainToleranceFieldNumber = 6,
+    kMaxOverlapFieldNumber = 7,
+    kHeadingFieldNumber = 8,
+    kAvoidDefectsFieldNumber = 10,
+  };
+  // float length = 1;
+  void clear_length();
+  float length() const;
+  void set_length(float value);
+  private:
+  float _internal_length() const;
+  void _internal_set_length(float value);
+  public:
+
+  // uint32 seed = 4;
+  void clear_seed();
+  uint32_t seed() const;
+  void set_seed(uint32_t value);
+  private:
+  uint32_t _internal_seed() const;
+  void _internal_set_seed(uint32_t value);
+  public:
+
+  // float elevation_gain = 5;
+  void clear_elevation_gain();
+  float elevation_gain() const;
+  void set_elevation_gain(float value);
+  private:
+  float _internal_elevation_gain() const;
+  void _internal_set_elevation_gain(float value);
+  public:
+
+  // bool approach = 9;
+  void clear_approach();
+  bool approach() const;
+  void set_approach(bool value);
+  private:
+  bool _internal_approach() const;
+  void _internal_set_approach(bool value);
+  public:
+
+  // float length_tolerance = 2;
+  bool has_length_tolerance() const;
+  private:
+  bool _internal_has_length_tolerance() const;
+  public:
+  void clear_length_tolerance();
+  float length_tolerance() const;
+  void set_length_tolerance(float value);
+  private:
+  float _internal_length_tolerance() const;
+  void _internal_set_length_tolerance(float value);
+  public:
+
+  // uint32 candidates = 3;
+  bool has_candidates() const;
+  private:
+  bool _internal_has_candidates() const;
+  public:
+  void clear_candidates();
+  uint32_t candidates() const;
+  void set_candidates(uint32_t value);
+  private:
+  uint32_t _internal_candidates() const;
+  void _internal_set_candidates(uint32_t value);
+  public:
+
+  // float elevation_gain_tolerance = 6;
+  bool has_elevation_gain_tolerance() const;
+  private:
+  bool _internal_has_elevation_gain_tolerance() const;
+  public:
+  void clear_elevation_gain_tolerance();
+  float elevation_gain_tolerance() const;
+  void set_elevation_gain_tolerance(float value);
+  private:
+  float _internal_elevation_gain_tolerance() const;
+  void _internal_set_elevation_gain_tolerance(float value);
+  public:
+
+  // float max_overlap = 7;
+  bool has_max_overlap() const;
+  private:
+  bool _internal_has_max_overlap() const;
+  public:
+  void clear_max_overlap();
+  float max_overlap() const;
+  void set_max_overlap(float value);
+  private:
+  float _internal_max_overlap() const;
+  void _internal_set_max_overlap(float value);
+  public:
+
+  // float heading = 8;
+  bool has_heading() const;
+  private:
+  bool _internal_has_heading() const;
+  public:
+  void clear_heading();
+  float heading() const;
+  void set_heading(float value);
+  private:
+  float _internal_heading() const;
+  void _internal_set_heading(float value);
+  public:
+
+  // bool avoid_defects = 10;
+  bool has_avoid_defects() const;
+  private:
+  bool _internal_has_avoid_defects() const;
+  public:
+  void clear_avoid_defects();
+  bool avoid_defects() const;
+  void set_avoid_defects(bool value);
+  private:
+  bool _internal_avoid_defects() const;
+  void _internal_set_avoid_defects(bool value);
+  public:
+
+  void clear_has_length_tolerance();
+  HasLengthToleranceCase has_length_tolerance_case() const;
+  void clear_has_candidates();
+  HasCandidatesCase has_candidates_case() const;
+  void clear_has_elevation_gain_tolerance();
+  HasElevationGainToleranceCase has_elevation_gain_tolerance_case() const;
+  void clear_has_max_overlap();
+  HasMaxOverlapCase has_max_overlap_case() const;
+  void clear_has_heading();
+  HasHeadingCase has_heading_case() const;
+  void clear_has_avoid_defects();
+  HasAvoidDefectsCase has_avoid_defects_case() const;
+  // @@protoc_insertion_point(class_scope:valhalla.RoundTripOptions)
+ private:
+  class _Internal;
+  void set_has_length_tolerance();
+  void set_has_candidates();
+  void set_has_elevation_gain_tolerance();
+  void set_has_max_overlap();
+  void set_has_heading();
+  void set_has_avoid_defects();
+
+  inline bool has_has_length_tolerance() const;
+  inline void clear_has_has_length_tolerance();
+
+  inline bool has_has_candidates() const;
+  inline void clear_has_has_candidates();
+
+  inline bool has_has_elevation_gain_tolerance() const;
+  inline void clear_has_has_elevation_gain_tolerance();
+
+  inline bool has_has_max_overlap() const;
+  inline void clear_has_has_max_overlap();
+
+  inline bool has_has_heading() const;
+  inline void clear_has_has_heading();
+
+  inline bool has_has_avoid_defects() const;
+  inline void clear_has_has_avoid_defects();
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  float length_;
+  uint32_t seed_;
+  float elevation_gain_;
+  bool approach_;
+  union HasLengthToleranceUnion {
+    constexpr HasLengthToleranceUnion() : _constinit_{} {}
+      ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
+    float length_tolerance_;
+  } has_length_tolerance_;
+  union HasCandidatesUnion {
+    constexpr HasCandidatesUnion() : _constinit_{} {}
+      ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
+    uint32_t candidates_;
+  } has_candidates_;
+  union HasElevationGainToleranceUnion {
+    constexpr HasElevationGainToleranceUnion() : _constinit_{} {}
+      ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
+    float elevation_gain_tolerance_;
+  } has_elevation_gain_tolerance_;
+  union HasMaxOverlapUnion {
+    constexpr HasMaxOverlapUnion() : _constinit_{} {}
+      ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
+    float max_overlap_;
+  } has_max_overlap_;
+  union HasHeadingUnion {
+    constexpr HasHeadingUnion() : _constinit_{} {}
+      ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
+    float heading_;
+  } has_heading_;
+  union HasAvoidDefectsUnion {
+    constexpr HasAvoidDefectsUnion() : _constinit_{} {}
+      ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
+    bool avoid_defects_;
+  } has_avoid_defects_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  uint32_t _oneof_case_[6];
+
+  friend struct ::TableStruct_options_2eproto;
+};
+// -------------------------------------------------------------------
+
 class Options_CostingsEntry_DoNotUse : public ::PROTOBUF_NAMESPACE_ID::internal::MapEntryLite<Options_CostingsEntry_DoNotUse, 
     int32_t, ::valhalla::Costing,
     ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::TYPE_INT32,
@@ -5160,7 +5537,7 @@ class Options final :
                &_Options_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    15;
+    16;
 
   friend void swap(Options& a, Options& b) {
     a.Swap(&b);
@@ -5311,6 +5688,8 @@ class Options final :
     Options_Action_status;
   static constexpr Action tile =
     Options_Action_tile;
+  static constexpr Action round_trip =
+    Options_Action_round_trip;
   static inline bool Action_IsValid(int value) {
     return Options_Action_IsValid(value);
   }
@@ -5453,6 +5832,7 @@ class Options final :
     kPbfFieldSelectorFieldNumber = 52,
     kTileXyzFieldNumber = 63,
     kTileOptionsFieldNumber = 64,
+    kRoundTripOptionsFieldNumber = 67,
     kUnitsFieldNumber = 1,
     kDirectionsTypeFieldNumber = 3,
     kFormatFieldNumber = 4,
@@ -5825,6 +6205,24 @@ class Options final :
   void unsafe_arena_set_allocated_tile_options(
       ::valhalla::TileOptions* tile_options);
   ::valhalla::TileOptions* unsafe_arena_release_tile_options();
+
+  // .valhalla.RoundTripOptions round_trip_options = 67;
+  bool has_round_trip_options() const;
+  private:
+  bool _internal_has_round_trip_options() const;
+  public:
+  void clear_round_trip_options();
+  const ::valhalla::RoundTripOptions& round_trip_options() const;
+  PROTOBUF_NODISCARD ::valhalla::RoundTripOptions* release_round_trip_options();
+  ::valhalla::RoundTripOptions* mutable_round_trip_options();
+  void set_allocated_round_trip_options(::valhalla::RoundTripOptions* round_trip_options);
+  private:
+  const ::valhalla::RoundTripOptions& _internal_round_trip_options() const;
+  ::valhalla::RoundTripOptions* _internal_mutable_round_trip_options();
+  public:
+  void unsafe_arena_set_allocated_round_trip_options(
+      ::valhalla::RoundTripOptions* round_trip_options);
+  ::valhalla::RoundTripOptions* unsafe_arena_release_round_trip_options();
 
   // .valhalla.Options.Units units = 1;
   void clear_units();
@@ -6490,6 +6888,7 @@ class Options final :
   ::valhalla::PbfFieldSelector* pbf_field_selector_;
   ::valhalla::Tile* tile_xyz_;
   ::valhalla::TileOptions* tile_options_;
+  ::valhalla::RoundTripOptions* round_trip_options_;
   int units_;
   int directions_type_;
   int format_;
@@ -11002,6 +11401,44 @@ inline void Costing_Options::set_non_network_penalty(float value) {
   // @@protoc_insertion_point(field_set:valhalla.Costing.Options.non_network_penalty)
 }
 
+// float unpaved_preference = 201;
+inline bool Costing_Options::_internal_has_unpaved_preference() const {
+  return has_unpaved_preference_case() == kUnpavedPreference;
+}
+inline bool Costing_Options::has_unpaved_preference() const {
+  return _internal_has_unpaved_preference();
+}
+inline void Costing_Options::set_has_unpaved_preference() {
+  _oneof_case_[67] = kUnpavedPreference;
+}
+inline void Costing_Options::clear_unpaved_preference() {
+  if (_internal_has_unpaved_preference()) {
+    has_unpaved_preference_.unpaved_preference_ = 0;
+    clear_has_has_unpaved_preference();
+  }
+}
+inline float Costing_Options::_internal_unpaved_preference() const {
+  if (_internal_has_unpaved_preference()) {
+    return has_unpaved_preference_.unpaved_preference_;
+  }
+  return 0;
+}
+inline void Costing_Options::_internal_set_unpaved_preference(float value) {
+  if (!_internal_has_unpaved_preference()) {
+    clear_has_unpaved_preference();
+    set_has_unpaved_preference();
+  }
+  has_unpaved_preference_.unpaved_preference_ = value;
+}
+inline float Costing_Options::unpaved_preference() const {
+  // @@protoc_insertion_point(field_get:valhalla.Costing.Options.unpaved_preference)
+  return _internal_unpaved_preference();
+}
+inline void Costing_Options::set_unpaved_preference(float value) {
+  _internal_set_unpaved_preference(value);
+  // @@protoc_insertion_point(field_set:valhalla.Costing.Options.unpaved_preference)
+}
+
 inline bool Costing_Options::has_has_maneuver_penalty() const {
   return has_maneuver_penalty_case() != HAS_MANEUVER_PENALTY_NOT_SET;
 }
@@ -11404,6 +11841,12 @@ inline bool Costing_Options::has_has_non_network_penalty() const {
 inline void Costing_Options::clear_has_has_non_network_penalty() {
   _oneof_case_[66] = HAS_NON_NETWORK_PENALTY_NOT_SET;
 }
+inline bool Costing_Options::has_has_unpaved_preference() const {
+  return has_unpaved_preference_case() != HAS_UNPAVED_PREFERENCE_NOT_SET;
+}
+inline void Costing_Options::clear_has_has_unpaved_preference() {
+  _oneof_case_[67] = HAS_UNPAVED_PREFERENCE_NOT_SET;
+}
 inline Costing_Options::HasManeuverPenaltyCase Costing_Options::has_maneuver_penalty_case() const {
   return Costing_Options::HasManeuverPenaltyCase(_oneof_case_[0]);
 }
@@ -11604,6 +12047,9 @@ inline Costing_Options::HasUseCurvatureCase Costing_Options::has_use_curvature_c
 }
 inline Costing_Options::HasNonNetworkPenaltyCase Costing_Options::has_non_network_penalty_case() const {
   return Costing_Options::HasNonNetworkPenaltyCase(_oneof_case_[66]);
+}
+inline Costing_Options::HasUnpavedPreferenceCase Costing_Options::has_unpaved_preference_case() const {
+  return Costing_Options::HasUnpavedPreferenceCase(_oneof_case_[67]);
 }
 // -------------------------------------------------------------------
 
@@ -11963,6 +12409,372 @@ inline void LinearFeatureCost::set_allow_types(uint32_t value) {
   // @@protoc_insertion_point(field_set:valhalla.LinearFeatureCost.allow_types)
 }
 
+// -------------------------------------------------------------------
+
+// RoundTripOptions
+
+// float length = 1;
+inline void RoundTripOptions::clear_length() {
+  length_ = 0;
+}
+inline float RoundTripOptions::_internal_length() const {
+  return length_;
+}
+inline float RoundTripOptions::length() const {
+  // @@protoc_insertion_point(field_get:valhalla.RoundTripOptions.length)
+  return _internal_length();
+}
+inline void RoundTripOptions::_internal_set_length(float value) {
+  
+  length_ = value;
+}
+inline void RoundTripOptions::set_length(float value) {
+  _internal_set_length(value);
+  // @@protoc_insertion_point(field_set:valhalla.RoundTripOptions.length)
+}
+
+// float length_tolerance = 2;
+inline bool RoundTripOptions::_internal_has_length_tolerance() const {
+  return has_length_tolerance_case() == kLengthTolerance;
+}
+inline bool RoundTripOptions::has_length_tolerance() const {
+  return _internal_has_length_tolerance();
+}
+inline void RoundTripOptions::set_has_length_tolerance() {
+  _oneof_case_[0] = kLengthTolerance;
+}
+inline void RoundTripOptions::clear_length_tolerance() {
+  if (_internal_has_length_tolerance()) {
+    has_length_tolerance_.length_tolerance_ = 0;
+    clear_has_has_length_tolerance();
+  }
+}
+inline float RoundTripOptions::_internal_length_tolerance() const {
+  if (_internal_has_length_tolerance()) {
+    return has_length_tolerance_.length_tolerance_;
+  }
+  return 0;
+}
+inline void RoundTripOptions::_internal_set_length_tolerance(float value) {
+  if (!_internal_has_length_tolerance()) {
+    clear_has_length_tolerance();
+    set_has_length_tolerance();
+  }
+  has_length_tolerance_.length_tolerance_ = value;
+}
+inline float RoundTripOptions::length_tolerance() const {
+  // @@protoc_insertion_point(field_get:valhalla.RoundTripOptions.length_tolerance)
+  return _internal_length_tolerance();
+}
+inline void RoundTripOptions::set_length_tolerance(float value) {
+  _internal_set_length_tolerance(value);
+  // @@protoc_insertion_point(field_set:valhalla.RoundTripOptions.length_tolerance)
+}
+
+// uint32 candidates = 3;
+inline bool RoundTripOptions::_internal_has_candidates() const {
+  return has_candidates_case() == kCandidates;
+}
+inline bool RoundTripOptions::has_candidates() const {
+  return _internal_has_candidates();
+}
+inline void RoundTripOptions::set_has_candidates() {
+  _oneof_case_[1] = kCandidates;
+}
+inline void RoundTripOptions::clear_candidates() {
+  if (_internal_has_candidates()) {
+    has_candidates_.candidates_ = 0u;
+    clear_has_has_candidates();
+  }
+}
+inline uint32_t RoundTripOptions::_internal_candidates() const {
+  if (_internal_has_candidates()) {
+    return has_candidates_.candidates_;
+  }
+  return 0u;
+}
+inline void RoundTripOptions::_internal_set_candidates(uint32_t value) {
+  if (!_internal_has_candidates()) {
+    clear_has_candidates();
+    set_has_candidates();
+  }
+  has_candidates_.candidates_ = value;
+}
+inline uint32_t RoundTripOptions::candidates() const {
+  // @@protoc_insertion_point(field_get:valhalla.RoundTripOptions.candidates)
+  return _internal_candidates();
+}
+inline void RoundTripOptions::set_candidates(uint32_t value) {
+  _internal_set_candidates(value);
+  // @@protoc_insertion_point(field_set:valhalla.RoundTripOptions.candidates)
+}
+
+// uint32 seed = 4;
+inline void RoundTripOptions::clear_seed() {
+  seed_ = 0u;
+}
+inline uint32_t RoundTripOptions::_internal_seed() const {
+  return seed_;
+}
+inline uint32_t RoundTripOptions::seed() const {
+  // @@protoc_insertion_point(field_get:valhalla.RoundTripOptions.seed)
+  return _internal_seed();
+}
+inline void RoundTripOptions::_internal_set_seed(uint32_t value) {
+  
+  seed_ = value;
+}
+inline void RoundTripOptions::set_seed(uint32_t value) {
+  _internal_set_seed(value);
+  // @@protoc_insertion_point(field_set:valhalla.RoundTripOptions.seed)
+}
+
+// float elevation_gain = 5;
+inline void RoundTripOptions::clear_elevation_gain() {
+  elevation_gain_ = 0;
+}
+inline float RoundTripOptions::_internal_elevation_gain() const {
+  return elevation_gain_;
+}
+inline float RoundTripOptions::elevation_gain() const {
+  // @@protoc_insertion_point(field_get:valhalla.RoundTripOptions.elevation_gain)
+  return _internal_elevation_gain();
+}
+inline void RoundTripOptions::_internal_set_elevation_gain(float value) {
+  
+  elevation_gain_ = value;
+}
+inline void RoundTripOptions::set_elevation_gain(float value) {
+  _internal_set_elevation_gain(value);
+  // @@protoc_insertion_point(field_set:valhalla.RoundTripOptions.elevation_gain)
+}
+
+// float elevation_gain_tolerance = 6;
+inline bool RoundTripOptions::_internal_has_elevation_gain_tolerance() const {
+  return has_elevation_gain_tolerance_case() == kElevationGainTolerance;
+}
+inline bool RoundTripOptions::has_elevation_gain_tolerance() const {
+  return _internal_has_elevation_gain_tolerance();
+}
+inline void RoundTripOptions::set_has_elevation_gain_tolerance() {
+  _oneof_case_[2] = kElevationGainTolerance;
+}
+inline void RoundTripOptions::clear_elevation_gain_tolerance() {
+  if (_internal_has_elevation_gain_tolerance()) {
+    has_elevation_gain_tolerance_.elevation_gain_tolerance_ = 0;
+    clear_has_has_elevation_gain_tolerance();
+  }
+}
+inline float RoundTripOptions::_internal_elevation_gain_tolerance() const {
+  if (_internal_has_elevation_gain_tolerance()) {
+    return has_elevation_gain_tolerance_.elevation_gain_tolerance_;
+  }
+  return 0;
+}
+inline void RoundTripOptions::_internal_set_elevation_gain_tolerance(float value) {
+  if (!_internal_has_elevation_gain_tolerance()) {
+    clear_has_elevation_gain_tolerance();
+    set_has_elevation_gain_tolerance();
+  }
+  has_elevation_gain_tolerance_.elevation_gain_tolerance_ = value;
+}
+inline float RoundTripOptions::elevation_gain_tolerance() const {
+  // @@protoc_insertion_point(field_get:valhalla.RoundTripOptions.elevation_gain_tolerance)
+  return _internal_elevation_gain_tolerance();
+}
+inline void RoundTripOptions::set_elevation_gain_tolerance(float value) {
+  _internal_set_elevation_gain_tolerance(value);
+  // @@protoc_insertion_point(field_set:valhalla.RoundTripOptions.elevation_gain_tolerance)
+}
+
+// float max_overlap = 7;
+inline bool RoundTripOptions::_internal_has_max_overlap() const {
+  return has_max_overlap_case() == kMaxOverlap;
+}
+inline bool RoundTripOptions::has_max_overlap() const {
+  return _internal_has_max_overlap();
+}
+inline void RoundTripOptions::set_has_max_overlap() {
+  _oneof_case_[3] = kMaxOverlap;
+}
+inline void RoundTripOptions::clear_max_overlap() {
+  if (_internal_has_max_overlap()) {
+    has_max_overlap_.max_overlap_ = 0;
+    clear_has_has_max_overlap();
+  }
+}
+inline float RoundTripOptions::_internal_max_overlap() const {
+  if (_internal_has_max_overlap()) {
+    return has_max_overlap_.max_overlap_;
+  }
+  return 0;
+}
+inline void RoundTripOptions::_internal_set_max_overlap(float value) {
+  if (!_internal_has_max_overlap()) {
+    clear_has_max_overlap();
+    set_has_max_overlap();
+  }
+  has_max_overlap_.max_overlap_ = value;
+}
+inline float RoundTripOptions::max_overlap() const {
+  // @@protoc_insertion_point(field_get:valhalla.RoundTripOptions.max_overlap)
+  return _internal_max_overlap();
+}
+inline void RoundTripOptions::set_max_overlap(float value) {
+  _internal_set_max_overlap(value);
+  // @@protoc_insertion_point(field_set:valhalla.RoundTripOptions.max_overlap)
+}
+
+// float heading = 8;
+inline bool RoundTripOptions::_internal_has_heading() const {
+  return has_heading_case() == kHeading;
+}
+inline bool RoundTripOptions::has_heading() const {
+  return _internal_has_heading();
+}
+inline void RoundTripOptions::set_has_heading() {
+  _oneof_case_[4] = kHeading;
+}
+inline void RoundTripOptions::clear_heading() {
+  if (_internal_has_heading()) {
+    has_heading_.heading_ = 0;
+    clear_has_has_heading();
+  }
+}
+inline float RoundTripOptions::_internal_heading() const {
+  if (_internal_has_heading()) {
+    return has_heading_.heading_;
+  }
+  return 0;
+}
+inline void RoundTripOptions::_internal_set_heading(float value) {
+  if (!_internal_has_heading()) {
+    clear_has_heading();
+    set_has_heading();
+  }
+  has_heading_.heading_ = value;
+}
+inline float RoundTripOptions::heading() const {
+  // @@protoc_insertion_point(field_get:valhalla.RoundTripOptions.heading)
+  return _internal_heading();
+}
+inline void RoundTripOptions::set_heading(float value) {
+  _internal_set_heading(value);
+  // @@protoc_insertion_point(field_set:valhalla.RoundTripOptions.heading)
+}
+
+// bool avoid_defects = 10;
+inline bool RoundTripOptions::_internal_has_avoid_defects() const {
+  return has_avoid_defects_case() == kAvoidDefects;
+}
+inline bool RoundTripOptions::has_avoid_defects() const {
+  return _internal_has_avoid_defects();
+}
+inline void RoundTripOptions::set_has_avoid_defects() {
+  _oneof_case_[5] = kAvoidDefects;
+}
+inline void RoundTripOptions::clear_avoid_defects() {
+  if (_internal_has_avoid_defects()) {
+    has_avoid_defects_.avoid_defects_ = false;
+    clear_has_has_avoid_defects();
+  }
+}
+inline bool RoundTripOptions::_internal_avoid_defects() const {
+  if (_internal_has_avoid_defects()) {
+    return has_avoid_defects_.avoid_defects_;
+  }
+  return false;
+}
+inline void RoundTripOptions::_internal_set_avoid_defects(bool value) {
+  if (!_internal_has_avoid_defects()) {
+    clear_has_avoid_defects();
+    set_has_avoid_defects();
+  }
+  has_avoid_defects_.avoid_defects_ = value;
+}
+inline bool RoundTripOptions::avoid_defects() const {
+  // @@protoc_insertion_point(field_get:valhalla.RoundTripOptions.avoid_defects)
+  return _internal_avoid_defects();
+}
+inline void RoundTripOptions::set_avoid_defects(bool value) {
+  _internal_set_avoid_defects(value);
+  // @@protoc_insertion_point(field_set:valhalla.RoundTripOptions.avoid_defects)
+}
+
+// bool approach = 9;
+inline void RoundTripOptions::clear_approach() {
+  approach_ = false;
+}
+inline bool RoundTripOptions::_internal_approach() const {
+  return approach_;
+}
+inline bool RoundTripOptions::approach() const {
+  // @@protoc_insertion_point(field_get:valhalla.RoundTripOptions.approach)
+  return _internal_approach();
+}
+inline void RoundTripOptions::_internal_set_approach(bool value) {
+  
+  approach_ = value;
+}
+inline void RoundTripOptions::set_approach(bool value) {
+  _internal_set_approach(value);
+  // @@protoc_insertion_point(field_set:valhalla.RoundTripOptions.approach)
+}
+
+inline bool RoundTripOptions::has_has_length_tolerance() const {
+  return has_length_tolerance_case() != HAS_LENGTH_TOLERANCE_NOT_SET;
+}
+inline void RoundTripOptions::clear_has_has_length_tolerance() {
+  _oneof_case_[0] = HAS_LENGTH_TOLERANCE_NOT_SET;
+}
+inline bool RoundTripOptions::has_has_candidates() const {
+  return has_candidates_case() != HAS_CANDIDATES_NOT_SET;
+}
+inline void RoundTripOptions::clear_has_has_candidates() {
+  _oneof_case_[1] = HAS_CANDIDATES_NOT_SET;
+}
+inline bool RoundTripOptions::has_has_elevation_gain_tolerance() const {
+  return has_elevation_gain_tolerance_case() != HAS_ELEVATION_GAIN_TOLERANCE_NOT_SET;
+}
+inline void RoundTripOptions::clear_has_has_elevation_gain_tolerance() {
+  _oneof_case_[2] = HAS_ELEVATION_GAIN_TOLERANCE_NOT_SET;
+}
+inline bool RoundTripOptions::has_has_max_overlap() const {
+  return has_max_overlap_case() != HAS_MAX_OVERLAP_NOT_SET;
+}
+inline void RoundTripOptions::clear_has_has_max_overlap() {
+  _oneof_case_[3] = HAS_MAX_OVERLAP_NOT_SET;
+}
+inline bool RoundTripOptions::has_has_heading() const {
+  return has_heading_case() != HAS_HEADING_NOT_SET;
+}
+inline void RoundTripOptions::clear_has_has_heading() {
+  _oneof_case_[4] = HAS_HEADING_NOT_SET;
+}
+inline bool RoundTripOptions::has_has_avoid_defects() const {
+  return has_avoid_defects_case() != HAS_AVOID_DEFECTS_NOT_SET;
+}
+inline void RoundTripOptions::clear_has_has_avoid_defects() {
+  _oneof_case_[5] = HAS_AVOID_DEFECTS_NOT_SET;
+}
+inline RoundTripOptions::HasLengthToleranceCase RoundTripOptions::has_length_tolerance_case() const {
+  return RoundTripOptions::HasLengthToleranceCase(_oneof_case_[0]);
+}
+inline RoundTripOptions::HasCandidatesCase RoundTripOptions::has_candidates_case() const {
+  return RoundTripOptions::HasCandidatesCase(_oneof_case_[1]);
+}
+inline RoundTripOptions::HasElevationGainToleranceCase RoundTripOptions::has_elevation_gain_tolerance_case() const {
+  return RoundTripOptions::HasElevationGainToleranceCase(_oneof_case_[2]);
+}
+inline RoundTripOptions::HasMaxOverlapCase RoundTripOptions::has_max_overlap_case() const {
+  return RoundTripOptions::HasMaxOverlapCase(_oneof_case_[3]);
+}
+inline RoundTripOptions::HasHeadingCase RoundTripOptions::has_heading_case() const {
+  return RoundTripOptions::HasHeadingCase(_oneof_case_[4]);
+}
+inline RoundTripOptions::HasAvoidDefectsCase RoundTripOptions::has_avoid_defects_case() const {
+  return RoundTripOptions::HasAvoidDefectsCase(_oneof_case_[5]);
+}
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------
@@ -14294,6 +15106,96 @@ Options::mutable_customlocales() {
   return _internal_mutable_customlocales();
 }
 
+// .valhalla.RoundTripOptions round_trip_options = 67;
+inline bool Options::_internal_has_round_trip_options() const {
+  return this != internal_default_instance() && round_trip_options_ != nullptr;
+}
+inline bool Options::has_round_trip_options() const {
+  return _internal_has_round_trip_options();
+}
+inline void Options::clear_round_trip_options() {
+  if (GetArenaForAllocation() == nullptr && round_trip_options_ != nullptr) {
+    delete round_trip_options_;
+  }
+  round_trip_options_ = nullptr;
+}
+inline const ::valhalla::RoundTripOptions& Options::_internal_round_trip_options() const {
+  const ::valhalla::RoundTripOptions* p = round_trip_options_;
+  return p != nullptr ? *p : reinterpret_cast<const ::valhalla::RoundTripOptions&>(
+      ::valhalla::_RoundTripOptions_default_instance_);
+}
+inline const ::valhalla::RoundTripOptions& Options::round_trip_options() const {
+  // @@protoc_insertion_point(field_get:valhalla.Options.round_trip_options)
+  return _internal_round_trip_options();
+}
+inline void Options::unsafe_arena_set_allocated_round_trip_options(
+    ::valhalla::RoundTripOptions* round_trip_options) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(round_trip_options_);
+  }
+  round_trip_options_ = round_trip_options;
+  if (round_trip_options) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:valhalla.Options.round_trip_options)
+}
+inline ::valhalla::RoundTripOptions* Options::release_round_trip_options() {
+  
+  ::valhalla::RoundTripOptions* temp = round_trip_options_;
+  round_trip_options_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::valhalla::RoundTripOptions* Options::unsafe_arena_release_round_trip_options() {
+  // @@protoc_insertion_point(field_release:valhalla.Options.round_trip_options)
+  
+  ::valhalla::RoundTripOptions* temp = round_trip_options_;
+  round_trip_options_ = nullptr;
+  return temp;
+}
+inline ::valhalla::RoundTripOptions* Options::_internal_mutable_round_trip_options() {
+  
+  if (round_trip_options_ == nullptr) {
+    auto* p = CreateMaybeMessage<::valhalla::RoundTripOptions>(GetArenaForAllocation());
+    round_trip_options_ = p;
+  }
+  return round_trip_options_;
+}
+inline ::valhalla::RoundTripOptions* Options::mutable_round_trip_options() {
+  ::valhalla::RoundTripOptions* _msg = _internal_mutable_round_trip_options();
+  // @@protoc_insertion_point(field_mutable:valhalla.Options.round_trip_options)
+  return _msg;
+}
+inline void Options::set_allocated_round_trip_options(::valhalla::RoundTripOptions* round_trip_options) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete round_trip_options_;
+  }
+  if (round_trip_options) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(round_trip_options);
+    if (message_arena != submessage_arena) {
+      round_trip_options = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, round_trip_options, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  round_trip_options_ = round_trip_options;
+  // @@protoc_insertion_point(field_set_allocated:valhalla.Options.round_trip_options)
+}
+
 inline bool Options::has_has_language() const {
   return has_language_case() != HAS_LANGUAGE_NOT_SET;
 }
@@ -14477,6 +15379,8 @@ inline Options::HasMatrixLocationsCase Options::has_matrix_locations_case() cons
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

@@ -46,6 +46,9 @@ struct TableStruct_trip_2eproto {
   static const uint32_t offsets[];
 };
 namespace valhalla {
+class RoundTripInfo;
+struct RoundTripInfoDefaultTypeInternal;
+extern RoundTripInfoDefaultTypeInternal _RoundTripInfo_default_instance_;
 class Trip;
 struct TripDefaultTypeInternal;
 extern TripDefaultTypeInternal _Trip_default_instance_;
@@ -108,6 +111,7 @@ struct TripRoute_MatchedPointDefaultTypeInternal;
 extern TripRoute_MatchedPointDefaultTypeInternal _TripRoute_MatchedPoint_default_instance_;
 }  // namespace valhalla
 PROTOBUF_NAMESPACE_OPEN
+template<> ::valhalla::RoundTripInfo* Arena::CreateMaybeMessage<::valhalla::RoundTripInfo>(Arena*);
 template<> ::valhalla::Trip* Arena::CreateMaybeMessage<::valhalla::Trip>(Arena*);
 template<> ::valhalla::TripLeg* Arena::CreateMaybeMessage<::valhalla::TripLeg>(Arena*);
 template<> ::valhalla::TripLeg_Admin* Arena::CreateMaybeMessage<::valhalla::TripLeg_Admin>(Arena*);
@@ -5558,6 +5562,7 @@ class TripRoute final :
   enum : int {
     kLegsFieldNumber = 1,
     kMatchedPointsFieldNumber = 2,
+    kRoundTripFieldNumber = 6,
     kConfidenceScoreFieldNumber = 3,
     kRawScoreFieldNumber = 4,
     kIsBestFieldNumber = 5,
@@ -5598,6 +5603,24 @@ class TripRoute final :
   const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::valhalla::TripRoute_MatchedPoint >&
       matched_points() const;
 
+  // .valhalla.RoundTripInfo round_trip = 6;
+  bool has_round_trip() const;
+  private:
+  bool _internal_has_round_trip() const;
+  public:
+  void clear_round_trip();
+  const ::valhalla::RoundTripInfo& round_trip() const;
+  PROTOBUF_NODISCARD ::valhalla::RoundTripInfo* release_round_trip();
+  ::valhalla::RoundTripInfo* mutable_round_trip();
+  void set_allocated_round_trip(::valhalla::RoundTripInfo* round_trip);
+  private:
+  const ::valhalla::RoundTripInfo& _internal_round_trip() const;
+  ::valhalla::RoundTripInfo* _internal_mutable_round_trip();
+  public:
+  void unsafe_arena_set_allocated_round_trip(
+      ::valhalla::RoundTripInfo* round_trip);
+  ::valhalla::RoundTripInfo* unsafe_arena_release_round_trip();
+
   // float confidence_score = 3;
   void clear_confidence_score();
   float confidence_score() const;
@@ -5634,9 +5657,201 @@ class TripRoute final :
   typedef void DestructorSkippable_;
   ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::valhalla::TripLeg > legs_;
   ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::valhalla::TripRoute_MatchedPoint > matched_points_;
+  ::valhalla::RoundTripInfo* round_trip_;
   float confidence_score_;
   float raw_score_;
   bool is_best_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_trip_2eproto;
+};
+// -------------------------------------------------------------------
+
+class RoundTripInfo final :
+    public ::PROTOBUF_NAMESPACE_ID::MessageLite /* @@protoc_insertion_point(class_definition:valhalla.RoundTripInfo) */ {
+ public:
+  inline RoundTripInfo() : RoundTripInfo(nullptr) {}
+  ~RoundTripInfo() override;
+  explicit PROTOBUF_CONSTEXPR RoundTripInfo(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  RoundTripInfo(const RoundTripInfo& from);
+  RoundTripInfo(RoundTripInfo&& from) noexcept
+    : RoundTripInfo() {
+    *this = ::std::move(from);
+  }
+
+  inline RoundTripInfo& operator=(const RoundTripInfo& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline RoundTripInfo& operator=(RoundTripInfo&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const RoundTripInfo& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const RoundTripInfo* internal_default_instance() {
+    return reinterpret_cast<const RoundTripInfo*>(
+               &_RoundTripInfo_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    19;
+
+  friend void swap(RoundTripInfo& a, RoundTripInfo& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(RoundTripInfo* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(RoundTripInfo* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  RoundTripInfo* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<RoundTripInfo>(arena);
+  }
+  void CheckTypeAndMergeFrom(const ::PROTOBUF_NAMESPACE_ID::MessageLite& from)  final;
+  void CopyFrom(const RoundTripInfo& from);
+  void MergeFrom(const RoundTripInfo& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  void InternalSwap(RoundTripInfo* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "valhalla.RoundTripInfo";
+  }
+  protected:
+  explicit RoundTripInfo(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  std::string GetTypeName() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kTurnaroundFieldNumber = 6,
+    kLengthErrorFieldNumber = 1,
+    kOverlapFieldNumber = 2,
+    kElevationGainFieldNumber = 3,
+    kElevationLossFieldNumber = 4,
+    kCrossingsFieldNumber = 5,
+  };
+  // .valhalla.LatLng turnaround = 6;
+  bool has_turnaround() const;
+  private:
+  bool _internal_has_turnaround() const;
+  public:
+  void clear_turnaround();
+  const ::valhalla::LatLng& turnaround() const;
+  PROTOBUF_NODISCARD ::valhalla::LatLng* release_turnaround();
+  ::valhalla::LatLng* mutable_turnaround();
+  void set_allocated_turnaround(::valhalla::LatLng* turnaround);
+  private:
+  const ::valhalla::LatLng& _internal_turnaround() const;
+  ::valhalla::LatLng* _internal_mutable_turnaround();
+  public:
+  void unsafe_arena_set_allocated_turnaround(
+      ::valhalla::LatLng* turnaround);
+  ::valhalla::LatLng* unsafe_arena_release_turnaround();
+
+  // float length_error = 1;
+  void clear_length_error();
+  float length_error() const;
+  void set_length_error(float value);
+  private:
+  float _internal_length_error() const;
+  void _internal_set_length_error(float value);
+  public:
+
+  // float overlap = 2;
+  void clear_overlap();
+  float overlap() const;
+  void set_overlap(float value);
+  private:
+  float _internal_overlap() const;
+  void _internal_set_overlap(float value);
+  public:
+
+  // float elevation_gain = 3;
+  void clear_elevation_gain();
+  float elevation_gain() const;
+  void set_elevation_gain(float value);
+  private:
+  float _internal_elevation_gain() const;
+  void _internal_set_elevation_gain(float value);
+  public:
+
+  // float elevation_loss = 4;
+  void clear_elevation_loss();
+  float elevation_loss() const;
+  void set_elevation_loss(float value);
+  private:
+  float _internal_elevation_loss() const;
+  void _internal_set_elevation_loss(float value);
+  public:
+
+  // uint32 crossings = 5;
+  void clear_crossings();
+  uint32_t crossings() const;
+  void set_crossings(uint32_t value);
+  private:
+  uint32_t _internal_crossings() const;
+  void _internal_set_crossings(uint32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:valhalla.RoundTripInfo)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::valhalla::LatLng* turnaround_;
+  float length_error_;
+  float overlap_;
+  float elevation_gain_;
+  float elevation_loss_;
+  uint32_t crossings_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_trip_2eproto;
 };
@@ -5681,7 +5896,7 @@ class Trip final :
                &_Trip_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    19;
+    20;
 
   friend void swap(Trip& a, Trip& b) {
     a.Swap(&b);
@@ -11629,6 +11844,285 @@ inline void TripRoute::set_is_best(bool value) {
   // @@protoc_insertion_point(field_set:valhalla.TripRoute.is_best)
 }
 
+// .valhalla.RoundTripInfo round_trip = 6;
+inline bool TripRoute::_internal_has_round_trip() const {
+  return this != internal_default_instance() && round_trip_ != nullptr;
+}
+inline bool TripRoute::has_round_trip() const {
+  return _internal_has_round_trip();
+}
+inline void TripRoute::clear_round_trip() {
+  if (GetArenaForAllocation() == nullptr && round_trip_ != nullptr) {
+    delete round_trip_;
+  }
+  round_trip_ = nullptr;
+}
+inline const ::valhalla::RoundTripInfo& TripRoute::_internal_round_trip() const {
+  const ::valhalla::RoundTripInfo* p = round_trip_;
+  return p != nullptr ? *p : reinterpret_cast<const ::valhalla::RoundTripInfo&>(
+      ::valhalla::_RoundTripInfo_default_instance_);
+}
+inline const ::valhalla::RoundTripInfo& TripRoute::round_trip() const {
+  // @@protoc_insertion_point(field_get:valhalla.TripRoute.round_trip)
+  return _internal_round_trip();
+}
+inline void TripRoute::unsafe_arena_set_allocated_round_trip(
+    ::valhalla::RoundTripInfo* round_trip) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(round_trip_);
+  }
+  round_trip_ = round_trip;
+  if (round_trip) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:valhalla.TripRoute.round_trip)
+}
+inline ::valhalla::RoundTripInfo* TripRoute::release_round_trip() {
+  
+  ::valhalla::RoundTripInfo* temp = round_trip_;
+  round_trip_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::valhalla::RoundTripInfo* TripRoute::unsafe_arena_release_round_trip() {
+  // @@protoc_insertion_point(field_release:valhalla.TripRoute.round_trip)
+  
+  ::valhalla::RoundTripInfo* temp = round_trip_;
+  round_trip_ = nullptr;
+  return temp;
+}
+inline ::valhalla::RoundTripInfo* TripRoute::_internal_mutable_round_trip() {
+  
+  if (round_trip_ == nullptr) {
+    auto* p = CreateMaybeMessage<::valhalla::RoundTripInfo>(GetArenaForAllocation());
+    round_trip_ = p;
+  }
+  return round_trip_;
+}
+inline ::valhalla::RoundTripInfo* TripRoute::mutable_round_trip() {
+  ::valhalla::RoundTripInfo* _msg = _internal_mutable_round_trip();
+  // @@protoc_insertion_point(field_mutable:valhalla.TripRoute.round_trip)
+  return _msg;
+}
+inline void TripRoute::set_allocated_round_trip(::valhalla::RoundTripInfo* round_trip) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete round_trip_;
+  }
+  if (round_trip) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(round_trip);
+    if (message_arena != submessage_arena) {
+      round_trip = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, round_trip, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  round_trip_ = round_trip;
+  // @@protoc_insertion_point(field_set_allocated:valhalla.TripRoute.round_trip)
+}
+
+// -------------------------------------------------------------------
+
+// RoundTripInfo
+
+// float length_error = 1;
+inline void RoundTripInfo::clear_length_error() {
+  length_error_ = 0;
+}
+inline float RoundTripInfo::_internal_length_error() const {
+  return length_error_;
+}
+inline float RoundTripInfo::length_error() const {
+  // @@protoc_insertion_point(field_get:valhalla.RoundTripInfo.length_error)
+  return _internal_length_error();
+}
+inline void RoundTripInfo::_internal_set_length_error(float value) {
+  
+  length_error_ = value;
+}
+inline void RoundTripInfo::set_length_error(float value) {
+  _internal_set_length_error(value);
+  // @@protoc_insertion_point(field_set:valhalla.RoundTripInfo.length_error)
+}
+
+// float overlap = 2;
+inline void RoundTripInfo::clear_overlap() {
+  overlap_ = 0;
+}
+inline float RoundTripInfo::_internal_overlap() const {
+  return overlap_;
+}
+inline float RoundTripInfo::overlap() const {
+  // @@protoc_insertion_point(field_get:valhalla.RoundTripInfo.overlap)
+  return _internal_overlap();
+}
+inline void RoundTripInfo::_internal_set_overlap(float value) {
+  
+  overlap_ = value;
+}
+inline void RoundTripInfo::set_overlap(float value) {
+  _internal_set_overlap(value);
+  // @@protoc_insertion_point(field_set:valhalla.RoundTripInfo.overlap)
+}
+
+// float elevation_gain = 3;
+inline void RoundTripInfo::clear_elevation_gain() {
+  elevation_gain_ = 0;
+}
+inline float RoundTripInfo::_internal_elevation_gain() const {
+  return elevation_gain_;
+}
+inline float RoundTripInfo::elevation_gain() const {
+  // @@protoc_insertion_point(field_get:valhalla.RoundTripInfo.elevation_gain)
+  return _internal_elevation_gain();
+}
+inline void RoundTripInfo::_internal_set_elevation_gain(float value) {
+  
+  elevation_gain_ = value;
+}
+inline void RoundTripInfo::set_elevation_gain(float value) {
+  _internal_set_elevation_gain(value);
+  // @@protoc_insertion_point(field_set:valhalla.RoundTripInfo.elevation_gain)
+}
+
+// float elevation_loss = 4;
+inline void RoundTripInfo::clear_elevation_loss() {
+  elevation_loss_ = 0;
+}
+inline float RoundTripInfo::_internal_elevation_loss() const {
+  return elevation_loss_;
+}
+inline float RoundTripInfo::elevation_loss() const {
+  // @@protoc_insertion_point(field_get:valhalla.RoundTripInfo.elevation_loss)
+  return _internal_elevation_loss();
+}
+inline void RoundTripInfo::_internal_set_elevation_loss(float value) {
+  
+  elevation_loss_ = value;
+}
+inline void RoundTripInfo::set_elevation_loss(float value) {
+  _internal_set_elevation_loss(value);
+  // @@protoc_insertion_point(field_set:valhalla.RoundTripInfo.elevation_loss)
+}
+
+// uint32 crossings = 5;
+inline void RoundTripInfo::clear_crossings() {
+  crossings_ = 0u;
+}
+inline uint32_t RoundTripInfo::_internal_crossings() const {
+  return crossings_;
+}
+inline uint32_t RoundTripInfo::crossings() const {
+  // @@protoc_insertion_point(field_get:valhalla.RoundTripInfo.crossings)
+  return _internal_crossings();
+}
+inline void RoundTripInfo::_internal_set_crossings(uint32_t value) {
+  
+  crossings_ = value;
+}
+inline void RoundTripInfo::set_crossings(uint32_t value) {
+  _internal_set_crossings(value);
+  // @@protoc_insertion_point(field_set:valhalla.RoundTripInfo.crossings)
+}
+
+// .valhalla.LatLng turnaround = 6;
+inline bool RoundTripInfo::_internal_has_turnaround() const {
+  return this != internal_default_instance() && turnaround_ != nullptr;
+}
+inline bool RoundTripInfo::has_turnaround() const {
+  return _internal_has_turnaround();
+}
+inline const ::valhalla::LatLng& RoundTripInfo::_internal_turnaround() const {
+  const ::valhalla::LatLng* p = turnaround_;
+  return p != nullptr ? *p : reinterpret_cast<const ::valhalla::LatLng&>(
+      ::valhalla::_LatLng_default_instance_);
+}
+inline const ::valhalla::LatLng& RoundTripInfo::turnaround() const {
+  // @@protoc_insertion_point(field_get:valhalla.RoundTripInfo.turnaround)
+  return _internal_turnaround();
+}
+inline void RoundTripInfo::unsafe_arena_set_allocated_turnaround(
+    ::valhalla::LatLng* turnaround) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(turnaround_);
+  }
+  turnaround_ = turnaround;
+  if (turnaround) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:valhalla.RoundTripInfo.turnaround)
+}
+inline ::valhalla::LatLng* RoundTripInfo::release_turnaround() {
+  
+  ::valhalla::LatLng* temp = turnaround_;
+  turnaround_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::valhalla::LatLng* RoundTripInfo::unsafe_arena_release_turnaround() {
+  // @@protoc_insertion_point(field_release:valhalla.RoundTripInfo.turnaround)
+  
+  ::valhalla::LatLng* temp = turnaround_;
+  turnaround_ = nullptr;
+  return temp;
+}
+inline ::valhalla::LatLng* RoundTripInfo::_internal_mutable_turnaround() {
+  
+  if (turnaround_ == nullptr) {
+    auto* p = CreateMaybeMessage<::valhalla::LatLng>(GetArenaForAllocation());
+    turnaround_ = p;
+  }
+  return turnaround_;
+}
+inline ::valhalla::LatLng* RoundTripInfo::mutable_turnaround() {
+  ::valhalla::LatLng* _msg = _internal_mutable_turnaround();
+  // @@protoc_insertion_point(field_mutable:valhalla.RoundTripInfo.turnaround)
+  return _msg;
+}
+inline void RoundTripInfo::set_allocated_turnaround(::valhalla::LatLng* turnaround) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(turnaround_);
+  }
+  if (turnaround) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(turnaround));
+    if (message_arena != submessage_arena) {
+      turnaround = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, turnaround, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  turnaround_ = turnaround;
+  // @@protoc_insertion_point(field_set_allocated:valhalla.RoundTripInfo.turnaround)
+}
+
 // -------------------------------------------------------------------
 
 // Trip
@@ -11676,6 +12170,8 @@ Trip::routes() const {
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

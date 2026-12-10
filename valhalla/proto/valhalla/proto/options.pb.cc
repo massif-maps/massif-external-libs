@@ -226,6 +226,22 @@ struct LinearFeatureCostDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 LinearFeatureCostDefaultTypeInternal _LinearFeatureCost_default_instance_;
+PROTOBUF_CONSTEXPR RoundTripOptions::RoundTripOptions(
+    ::_pbi::ConstantInitialized)
+  : length_(0)
+  , seed_(0u)
+  , elevation_gain_(0)
+  , approach_(false)
+  , _oneof_case_{}{}
+struct RoundTripOptionsDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR RoundTripOptionsDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~RoundTripOptionsDefaultTypeInternal() {}
+  union {
+    RoundTripOptions _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 RoundTripOptionsDefaultTypeInternal _RoundTripOptions_default_instance_;
 PROTOBUF_CONSTEXPR Options_CostingsEntry_DoNotUse::Options_CostingsEntry_DoNotUse(
     ::_pbi::ConstantInitialized){}
 struct Options_CostingsEntry_DoNotUseDefaultTypeInternal {
@@ -269,6 +285,7 @@ PROTOBUF_CONSTEXPR Options::Options(
   , pbf_field_selector_(nullptr)
   , tile_xyz_(nullptr)
   , tile_options_(nullptr)
+  , round_trip_options_(nullptr)
   , units_(0)
 
   , directions_type_(0)
@@ -580,13 +597,14 @@ bool Options_Action_IsValid(int value) {
     case 11:
     case 12:
     case 13:
+    case 14:
       return true;
     default:
       return false;
   }
 }
 
-static ::PROTOBUF_NAMESPACE_ID::internal::ExplicitlyConstructed<std::string> Options_Action_strings[14] = {};
+static ::PROTOBUF_NAMESPACE_ID::internal::ExplicitlyConstructed<std::string> Options_Action_strings[15] = {};
 
 static const char Options_Action_names[] =
   "centroid"
@@ -596,6 +614,7 @@ static const char Options_Action_names[] =
   "locate"
   "no_action"
   "optimized_route"
+  "round_trip"
   "route"
   "sources_to_targets"
   "status"
@@ -612,30 +631,32 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::EnumEntry Options_Action_entries
   { {Options_Action_names + 32, 6}, 2 },
   { {Options_Action_names + 38, 9}, 0 },
   { {Options_Action_names + 47, 15}, 4 },
-  { {Options_Action_names + 62, 5}, 1 },
-  { {Options_Action_names + 67, 18}, 3 },
-  { {Options_Action_names + 85, 6}, 12 },
-  { {Options_Action_names + 91, 4}, 13 },
-  { {Options_Action_names + 95, 16}, 7 },
-  { {Options_Action_names + 111, 11}, 6 },
-  { {Options_Action_names + 122, 17}, 9 },
+  { {Options_Action_names + 62, 10}, 14 },
+  { {Options_Action_names + 72, 5}, 1 },
+  { {Options_Action_names + 77, 18}, 3 },
+  { {Options_Action_names + 95, 6}, 12 },
+  { {Options_Action_names + 101, 4}, 13 },
+  { {Options_Action_names + 105, 16}, 7 },
+  { {Options_Action_names + 121, 11}, 6 },
+  { {Options_Action_names + 132, 17}, 9 },
 };
 
 static const int Options_Action_entries_by_number[] = {
   5, // 0 -> no_action
-  7, // 1 -> route
+  8, // 1 -> route
   4, // 2 -> locate
-  8, // 3 -> sources_to_targets
+  9, // 3 -> sources_to_targets
   6, // 4 -> optimized_route
   3, // 5 -> isochrone
-  12, // 6 -> trace_route
-  11, // 7 -> trace_attributes
+  13, // 6 -> trace_route
+  12, // 7 -> trace_attributes
   2, // 8 -> height
-  13, // 9 -> transit_available
+  14, // 9 -> transit_available
   1, // 10 -> expansion
   0, // 11 -> centroid
-  9, // 12 -> status
-  10, // 13 -> tile
+  10, // 12 -> status
+  11, // 13 -> tile
+  7, // 14 -> round_trip
 };
 
 const std::string& Options_Action_Name(
@@ -644,12 +665,12 @@ const std::string& Options_Action_Name(
       ::PROTOBUF_NAMESPACE_ID::internal::InitializeEnumStrings(
           Options_Action_entries,
           Options_Action_entries_by_number,
-          14, Options_Action_strings);
+          15, Options_Action_strings);
   (void) dummy;
   int idx = ::PROTOBUF_NAMESPACE_ID::internal::LookUpEnumName(
       Options_Action_entries,
       Options_Action_entries_by_number,
-      14, value);
+      15, value);
   return idx == -1 ? ::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString() :
                      Options_Action_strings[idx].get();
 }
@@ -657,7 +678,7 @@ bool Options_Action_Parse(
     ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, Options_Action* value) {
   int int_value;
   bool success = ::PROTOBUF_NAMESPACE_ID::internal::LookUpEnumValue(
-      Options_Action_entries, 14, name, &int_value);
+      Options_Action_entries, 15, name, &int_value);
   if (success) {
     *value = static_cast<Options_Action>(int_value);
   }
@@ -678,6 +699,7 @@ constexpr Options_Action Options::expansion;
 constexpr Options_Action Options::centroid;
 constexpr Options_Action Options::status;
 constexpr Options_Action Options::tile;
+constexpr Options_Action Options::round_trip;
 constexpr Options_Action Options::Action_MIN;
 constexpr Options_Action Options::Action_MAX;
 constexpr int Options::Action_ARRAYSIZE;
@@ -4178,6 +4200,16 @@ Costing_Options::Costing_Options(const Costing_Options& from)
       break;
     }
   }
+  clear_has_has_unpaved_preference();
+  switch (from.has_unpaved_preference_case()) {
+    case kUnpavedPreference: {
+      _internal_set_unpaved_preference(from._internal_unpaved_preference());
+      break;
+    }
+    case HAS_UNPAVED_PREFERENCE_NOT_SET: {
+      break;
+    }
+  }
   // @@protoc_insertion_point(copy_constructor:valhalla.Costing.Options)
 }
 
@@ -4253,6 +4285,7 @@ clear_has_has_low_class_factor();
 clear_has_has_steps_factor();
 clear_has_has_use_curvature();
 clear_has_has_non_network_penalty();
+clear_has_has_unpaved_preference();
 }
 
 Costing_Options::~Costing_Options() {
@@ -4467,6 +4500,9 @@ inline void Costing_Options::SharedDtor() {
   }
   if (has_has_non_network_penalty()) {
     clear_has_non_network_penalty();
+  }
+  if (has_has_unpaved_preference()) {
+    clear_has_unpaved_preference();
   }
 }
 
@@ -5412,6 +5448,20 @@ void Costing_Options::clear_has_non_network_penalty() {
   _oneof_case_[66] = HAS_NON_NETWORK_PENALTY_NOT_SET;
 }
 
+void Costing_Options::clear_has_unpaved_preference() {
+// @@protoc_insertion_point(one_of_clear_start:valhalla.Costing.Options)
+  switch (has_unpaved_preference_case()) {
+    case kUnpavedPreference: {
+      // No need to clear
+      break;
+    }
+    case HAS_UNPAVED_PREFERENCE_NOT_SET: {
+      break;
+    }
+  }
+  _oneof_case_[67] = HAS_UNPAVED_PREFERENCE_NOT_SET;
+}
+
 
 void Costing_Options::Clear() {
 // @@protoc_insertion_point(message_clear_start:valhalla.Costing.Options)
@@ -5495,6 +5545,7 @@ void Costing_Options::Clear() {
   clear_has_steps_factor();
   clear_has_use_curvature();
   clear_has_non_network_penalty();
+  clear_has_unpaved_preference();
   _internal_metadata_.Clear<std::string>();
 }
 
@@ -6345,6 +6396,14 @@ const char* Costing_Options::_InternalParse(const char* ptr, ::_pbi::ParseContex
         } else
           goto handle_unusual;
         continue;
+      // float unpaved_preference = 201;
+      case 201:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 77)) {
+          _internal_set_unpaved_preference(::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr));
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -7014,6 +7073,12 @@ uint8_t* Costing_Options::_InternalSerialize(
   if (_internal_has_non_network_penalty()) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteFloatToArray(200, this->_internal_non_network_penalty(), target);
+  }
+
+  // float unpaved_preference = 201;
+  if (_internal_has_unpaved_preference()) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(201, this->_internal_unpaved_preference(), target);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -7917,6 +7982,16 @@ size_t Costing_Options::ByteSizeLong() const {
       break;
     }
   }
+  switch (has_unpaved_preference_case()) {
+    // float unpaved_preference = 201;
+    case kUnpavedPreference: {
+      total_size += 2 + 4;
+      break;
+    }
+    case HAS_UNPAVED_PREFERENCE_NOT_SET: {
+      break;
+    }
+  }
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     total_size += _internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).size();
   }
@@ -8635,6 +8710,15 @@ void Costing_Options::MergeFrom(const Costing_Options& from) {
       break;
     }
   }
+  switch (from.has_unpaved_preference_case()) {
+    case kUnpavedPreference: {
+      _internal_set_unpaved_preference(from._internal_unpaved_preference());
+      break;
+    }
+    case HAS_UNPAVED_PREFERENCE_NOT_SET: {
+      break;
+    }
+  }
   _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
 }
 
@@ -8731,6 +8815,7 @@ void Costing_Options::InternalSwap(Costing_Options* other) {
   swap(has_steps_factor_, other->has_steps_factor_);
   swap(has_use_curvature_, other->has_use_curvature_);
   swap(has_non_network_penalty_, other->has_non_network_penalty_);
+  swap(has_unpaved_preference_, other->has_unpaved_preference_);
   swap(_oneof_case_[0], other->_oneof_case_[0]);
   swap(_oneof_case_[1], other->_oneof_case_[1]);
   swap(_oneof_case_[2], other->_oneof_case_[2]);
@@ -8798,6 +8883,7 @@ void Costing_Options::InternalSwap(Costing_Options* other) {
   swap(_oneof_case_[64], other->_oneof_case_[64]);
   swap(_oneof_case_[65], other->_oneof_case_[65]);
   swap(_oneof_case_[66], other->_oneof_case_[66]);
+  swap(_oneof_case_[67], other->_oneof_case_[67]);
 }
 
 std::string Costing_Options::GetTypeName() const {
@@ -9490,6 +9576,661 @@ std::string LinearFeatureCost::GetTypeName() const {
 
 // ===================================================================
 
+class RoundTripOptions::_Internal {
+ public:
+};
+
+RoundTripOptions::RoundTripOptions(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::MessageLite(arena, is_message_owned) {
+  SharedCtor();
+  // @@protoc_insertion_point(arena_constructor:valhalla.RoundTripOptions)
+}
+RoundTripOptions::RoundTripOptions(const RoundTripOptions& from)
+  : ::PROTOBUF_NAMESPACE_ID::MessageLite() {
+  _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
+  ::memcpy(&length_, &from.length_,
+    static_cast<size_t>(reinterpret_cast<char*>(&approach_) -
+    reinterpret_cast<char*>(&length_)) + sizeof(approach_));
+  clear_has_has_length_tolerance();
+  switch (from.has_length_tolerance_case()) {
+    case kLengthTolerance: {
+      _internal_set_length_tolerance(from._internal_length_tolerance());
+      break;
+    }
+    case HAS_LENGTH_TOLERANCE_NOT_SET: {
+      break;
+    }
+  }
+  clear_has_has_candidates();
+  switch (from.has_candidates_case()) {
+    case kCandidates: {
+      _internal_set_candidates(from._internal_candidates());
+      break;
+    }
+    case HAS_CANDIDATES_NOT_SET: {
+      break;
+    }
+  }
+  clear_has_has_elevation_gain_tolerance();
+  switch (from.has_elevation_gain_tolerance_case()) {
+    case kElevationGainTolerance: {
+      _internal_set_elevation_gain_tolerance(from._internal_elevation_gain_tolerance());
+      break;
+    }
+    case HAS_ELEVATION_GAIN_TOLERANCE_NOT_SET: {
+      break;
+    }
+  }
+  clear_has_has_max_overlap();
+  switch (from.has_max_overlap_case()) {
+    case kMaxOverlap: {
+      _internal_set_max_overlap(from._internal_max_overlap());
+      break;
+    }
+    case HAS_MAX_OVERLAP_NOT_SET: {
+      break;
+    }
+  }
+  clear_has_has_heading();
+  switch (from.has_heading_case()) {
+    case kHeading: {
+      _internal_set_heading(from._internal_heading());
+      break;
+    }
+    case HAS_HEADING_NOT_SET: {
+      break;
+    }
+  }
+  clear_has_has_avoid_defects();
+  switch (from.has_avoid_defects_case()) {
+    case kAvoidDefects: {
+      _internal_set_avoid_defects(from._internal_avoid_defects());
+      break;
+    }
+    case HAS_AVOID_DEFECTS_NOT_SET: {
+      break;
+    }
+  }
+  // @@protoc_insertion_point(copy_constructor:valhalla.RoundTripOptions)
+}
+
+inline void RoundTripOptions::SharedCtor() {
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&length_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&approach_) -
+    reinterpret_cast<char*>(&length_)) + sizeof(approach_));
+clear_has_has_length_tolerance();
+clear_has_has_candidates();
+clear_has_has_elevation_gain_tolerance();
+clear_has_has_max_overlap();
+clear_has_has_heading();
+clear_has_has_avoid_defects();
+}
+
+RoundTripOptions::~RoundTripOptions() {
+  // @@protoc_insertion_point(destructor:valhalla.RoundTripOptions)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<std::string>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void RoundTripOptions::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  if (has_has_length_tolerance()) {
+    clear_has_length_tolerance();
+  }
+  if (has_has_candidates()) {
+    clear_has_candidates();
+  }
+  if (has_has_elevation_gain_tolerance()) {
+    clear_has_elevation_gain_tolerance();
+  }
+  if (has_has_max_overlap()) {
+    clear_has_max_overlap();
+  }
+  if (has_has_heading()) {
+    clear_has_heading();
+  }
+  if (has_has_avoid_defects()) {
+    clear_has_avoid_defects();
+  }
+}
+
+void RoundTripOptions::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void RoundTripOptions::clear_has_length_tolerance() {
+// @@protoc_insertion_point(one_of_clear_start:valhalla.RoundTripOptions)
+  switch (has_length_tolerance_case()) {
+    case kLengthTolerance: {
+      // No need to clear
+      break;
+    }
+    case HAS_LENGTH_TOLERANCE_NOT_SET: {
+      break;
+    }
+  }
+  _oneof_case_[0] = HAS_LENGTH_TOLERANCE_NOT_SET;
+}
+
+void RoundTripOptions::clear_has_candidates() {
+// @@protoc_insertion_point(one_of_clear_start:valhalla.RoundTripOptions)
+  switch (has_candidates_case()) {
+    case kCandidates: {
+      // No need to clear
+      break;
+    }
+    case HAS_CANDIDATES_NOT_SET: {
+      break;
+    }
+  }
+  _oneof_case_[1] = HAS_CANDIDATES_NOT_SET;
+}
+
+void RoundTripOptions::clear_has_elevation_gain_tolerance() {
+// @@protoc_insertion_point(one_of_clear_start:valhalla.RoundTripOptions)
+  switch (has_elevation_gain_tolerance_case()) {
+    case kElevationGainTolerance: {
+      // No need to clear
+      break;
+    }
+    case HAS_ELEVATION_GAIN_TOLERANCE_NOT_SET: {
+      break;
+    }
+  }
+  _oneof_case_[2] = HAS_ELEVATION_GAIN_TOLERANCE_NOT_SET;
+}
+
+void RoundTripOptions::clear_has_max_overlap() {
+// @@protoc_insertion_point(one_of_clear_start:valhalla.RoundTripOptions)
+  switch (has_max_overlap_case()) {
+    case kMaxOverlap: {
+      // No need to clear
+      break;
+    }
+    case HAS_MAX_OVERLAP_NOT_SET: {
+      break;
+    }
+  }
+  _oneof_case_[3] = HAS_MAX_OVERLAP_NOT_SET;
+}
+
+void RoundTripOptions::clear_has_heading() {
+// @@protoc_insertion_point(one_of_clear_start:valhalla.RoundTripOptions)
+  switch (has_heading_case()) {
+    case kHeading: {
+      // No need to clear
+      break;
+    }
+    case HAS_HEADING_NOT_SET: {
+      break;
+    }
+  }
+  _oneof_case_[4] = HAS_HEADING_NOT_SET;
+}
+
+void RoundTripOptions::clear_has_avoid_defects() {
+// @@protoc_insertion_point(one_of_clear_start:valhalla.RoundTripOptions)
+  switch (has_avoid_defects_case()) {
+    case kAvoidDefects: {
+      // No need to clear
+      break;
+    }
+    case HAS_AVOID_DEFECTS_NOT_SET: {
+      break;
+    }
+  }
+  _oneof_case_[5] = HAS_AVOID_DEFECTS_NOT_SET;
+}
+
+
+void RoundTripOptions::Clear() {
+// @@protoc_insertion_point(message_clear_start:valhalla.RoundTripOptions)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  ::memset(&length_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&approach_) -
+      reinterpret_cast<char*>(&length_)) + sizeof(approach_));
+  clear_has_length_tolerance();
+  clear_has_candidates();
+  clear_has_elevation_gain_tolerance();
+  clear_has_max_overlap();
+  clear_has_heading();
+  clear_has_avoid_defects();
+  _internal_metadata_.Clear<std::string>();
+}
+
+const char* RoundTripOptions::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // float length = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 13)) {
+          length_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // float length_tolerance = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 21)) {
+          _internal_set_length_tolerance(::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr));
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint32 candidates = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
+          _internal_set_candidates(::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr));
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint32 seed = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 32)) {
+          seed_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // float elevation_gain = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 45)) {
+          elevation_gain_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // float elevation_gain_tolerance = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 53)) {
+          _internal_set_elevation_gain_tolerance(::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr));
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // float max_overlap = 7;
+      case 7:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 61)) {
+          _internal_set_max_overlap(::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr));
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // float heading = 8;
+      case 8:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 69)) {
+          _internal_set_heading(::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr));
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool approach = 9;
+      case 9:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 72)) {
+          approach_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool avoid_defects = 10;
+      case 10:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 80)) {
+          _internal_set_avoid_defects(::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr));
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<std::string>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* RoundTripOptions::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:valhalla.RoundTripOptions)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // float length = 1;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_length = this->_internal_length();
+  uint32_t raw_length;
+  memcpy(&raw_length, &tmp_length, sizeof(tmp_length));
+  if (raw_length != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(1, this->_internal_length(), target);
+  }
+
+  // float length_tolerance = 2;
+  if (_internal_has_length_tolerance()) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(2, this->_internal_length_tolerance(), target);
+  }
+
+  // uint32 candidates = 3;
+  if (_internal_has_candidates()) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(3, this->_internal_candidates(), target);
+  }
+
+  // uint32 seed = 4;
+  if (this->_internal_seed() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(4, this->_internal_seed(), target);
+  }
+
+  // float elevation_gain = 5;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_elevation_gain = this->_internal_elevation_gain();
+  uint32_t raw_elevation_gain;
+  memcpy(&raw_elevation_gain, &tmp_elevation_gain, sizeof(tmp_elevation_gain));
+  if (raw_elevation_gain != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(5, this->_internal_elevation_gain(), target);
+  }
+
+  // float elevation_gain_tolerance = 6;
+  if (_internal_has_elevation_gain_tolerance()) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(6, this->_internal_elevation_gain_tolerance(), target);
+  }
+
+  // float max_overlap = 7;
+  if (_internal_has_max_overlap()) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(7, this->_internal_max_overlap(), target);
+  }
+
+  // float heading = 8;
+  if (_internal_has_heading()) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(8, this->_internal_heading(), target);
+  }
+
+  // bool approach = 9;
+  if (this->_internal_approach() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(9, this->_internal_approach(), target);
+  }
+
+  // bool avoid_defects = 10;
+  if (_internal_has_avoid_defects()) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(10, this->_internal_avoid_defects(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = stream->WriteRaw(_internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).data(),
+        static_cast<int>(_internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).size()), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:valhalla.RoundTripOptions)
+  return target;
+}
+
+size_t RoundTripOptions::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:valhalla.RoundTripOptions)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // float length = 1;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_length = this->_internal_length();
+  uint32_t raw_length;
+  memcpy(&raw_length, &tmp_length, sizeof(tmp_length));
+  if (raw_length != 0) {
+    total_size += 1 + 4;
+  }
+
+  // uint32 seed = 4;
+  if (this->_internal_seed() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_seed());
+  }
+
+  // float elevation_gain = 5;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_elevation_gain = this->_internal_elevation_gain();
+  uint32_t raw_elevation_gain;
+  memcpy(&raw_elevation_gain, &tmp_elevation_gain, sizeof(tmp_elevation_gain));
+  if (raw_elevation_gain != 0) {
+    total_size += 1 + 4;
+  }
+
+  // bool approach = 9;
+  if (this->_internal_approach() != 0) {
+    total_size += 1 + 1;
+  }
+
+  switch (has_length_tolerance_case()) {
+    // float length_tolerance = 2;
+    case kLengthTolerance: {
+      total_size += 1 + 4;
+      break;
+    }
+    case HAS_LENGTH_TOLERANCE_NOT_SET: {
+      break;
+    }
+  }
+  switch (has_candidates_case()) {
+    // uint32 candidates = 3;
+    case kCandidates: {
+      total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_candidates());
+      break;
+    }
+    case HAS_CANDIDATES_NOT_SET: {
+      break;
+    }
+  }
+  switch (has_elevation_gain_tolerance_case()) {
+    // float elevation_gain_tolerance = 6;
+    case kElevationGainTolerance: {
+      total_size += 1 + 4;
+      break;
+    }
+    case HAS_ELEVATION_GAIN_TOLERANCE_NOT_SET: {
+      break;
+    }
+  }
+  switch (has_max_overlap_case()) {
+    // float max_overlap = 7;
+    case kMaxOverlap: {
+      total_size += 1 + 4;
+      break;
+    }
+    case HAS_MAX_OVERLAP_NOT_SET: {
+      break;
+    }
+  }
+  switch (has_heading_case()) {
+    // float heading = 8;
+    case kHeading: {
+      total_size += 1 + 4;
+      break;
+    }
+    case HAS_HEADING_NOT_SET: {
+      break;
+    }
+  }
+  switch (has_avoid_defects_case()) {
+    // bool avoid_defects = 10;
+    case kAvoidDefects: {
+      total_size += 1 + 1;
+      break;
+    }
+    case HAS_AVOID_DEFECTS_NOT_SET: {
+      break;
+    }
+  }
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    total_size += _internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).size();
+  }
+  int cached_size = ::_pbi::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+void RoundTripOptions::CheckTypeAndMergeFrom(
+    const ::PROTOBUF_NAMESPACE_ID::MessageLite& from) {
+  MergeFrom(*::_pbi::DownCast<const RoundTripOptions*>(
+      &from));
+}
+
+void RoundTripOptions::MergeFrom(const RoundTripOptions& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:valhalla.RoundTripOptions)
+  GOOGLE_DCHECK_NE(&from, this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_length = from._internal_length();
+  uint32_t raw_length;
+  memcpy(&raw_length, &tmp_length, sizeof(tmp_length));
+  if (raw_length != 0) {
+    _internal_set_length(from._internal_length());
+  }
+  if (from._internal_seed() != 0) {
+    _internal_set_seed(from._internal_seed());
+  }
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_elevation_gain = from._internal_elevation_gain();
+  uint32_t raw_elevation_gain;
+  memcpy(&raw_elevation_gain, &tmp_elevation_gain, sizeof(tmp_elevation_gain));
+  if (raw_elevation_gain != 0) {
+    _internal_set_elevation_gain(from._internal_elevation_gain());
+  }
+  if (from._internal_approach() != 0) {
+    _internal_set_approach(from._internal_approach());
+  }
+  switch (from.has_length_tolerance_case()) {
+    case kLengthTolerance: {
+      _internal_set_length_tolerance(from._internal_length_tolerance());
+      break;
+    }
+    case HAS_LENGTH_TOLERANCE_NOT_SET: {
+      break;
+    }
+  }
+  switch (from.has_candidates_case()) {
+    case kCandidates: {
+      _internal_set_candidates(from._internal_candidates());
+      break;
+    }
+    case HAS_CANDIDATES_NOT_SET: {
+      break;
+    }
+  }
+  switch (from.has_elevation_gain_tolerance_case()) {
+    case kElevationGainTolerance: {
+      _internal_set_elevation_gain_tolerance(from._internal_elevation_gain_tolerance());
+      break;
+    }
+    case HAS_ELEVATION_GAIN_TOLERANCE_NOT_SET: {
+      break;
+    }
+  }
+  switch (from.has_max_overlap_case()) {
+    case kMaxOverlap: {
+      _internal_set_max_overlap(from._internal_max_overlap());
+      break;
+    }
+    case HAS_MAX_OVERLAP_NOT_SET: {
+      break;
+    }
+  }
+  switch (from.has_heading_case()) {
+    case kHeading: {
+      _internal_set_heading(from._internal_heading());
+      break;
+    }
+    case HAS_HEADING_NOT_SET: {
+      break;
+    }
+  }
+  switch (from.has_avoid_defects_case()) {
+    case kAvoidDefects: {
+      _internal_set_avoid_defects(from._internal_avoid_defects());
+      break;
+    }
+    case HAS_AVOID_DEFECTS_NOT_SET: {
+      break;
+    }
+  }
+  _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
+}
+
+void RoundTripOptions::CopyFrom(const RoundTripOptions& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:valhalla.RoundTripOptions)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool RoundTripOptions::IsInitialized() const {
+  return true;
+}
+
+void RoundTripOptions::InternalSwap(RoundTripOptions* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(RoundTripOptions, approach_)
+      + sizeof(RoundTripOptions::approach_)
+      - PROTOBUF_FIELD_OFFSET(RoundTripOptions, length_)>(
+          reinterpret_cast<char*>(&length_),
+          reinterpret_cast<char*>(&other->length_));
+  swap(has_length_tolerance_, other->has_length_tolerance_);
+  swap(has_candidates_, other->has_candidates_);
+  swap(has_elevation_gain_tolerance_, other->has_elevation_gain_tolerance_);
+  swap(has_max_overlap_, other->has_max_overlap_);
+  swap(has_heading_, other->has_heading_);
+  swap(has_avoid_defects_, other->has_avoid_defects_);
+  swap(_oneof_case_[0], other->_oneof_case_[0]);
+  swap(_oneof_case_[1], other->_oneof_case_[1]);
+  swap(_oneof_case_[2], other->_oneof_case_[2]);
+  swap(_oneof_case_[3], other->_oneof_case_[3]);
+  swap(_oneof_case_[4], other->_oneof_case_[4]);
+  swap(_oneof_case_[5], other->_oneof_case_[5]);
+}
+
+std::string RoundTripOptions::GetTypeName() const {
+  return "valhalla.RoundTripOptions";
+}
+
+
+// ===================================================================
+
 Options_CostingsEntry_DoNotUse::Options_CostingsEntry_DoNotUse() {}
 Options_CostingsEntry_DoNotUse::Options_CostingsEntry_DoNotUse(::PROTOBUF_NAMESPACE_ID::Arena* arena)
     : SuperType(arena) {}
@@ -9513,6 +10254,7 @@ class Options::_Internal {
   static const ::valhalla::PbfFieldSelector& pbf_field_selector(const Options* msg);
   static const ::valhalla::Tile& tile_xyz(const Options* msg);
   static const ::valhalla::TileOptions& tile_options(const Options* msg);
+  static const ::valhalla::RoundTripOptions& round_trip_options(const Options* msg);
 };
 
 const ::valhalla::PbfFieldSelector&
@@ -9526,6 +10268,10 @@ Options::_Internal::tile_xyz(const Options* msg) {
 const ::valhalla::TileOptions&
 Options::_Internal::tile_options(const Options* msg) {
   return *msg->tile_options_;
+}
+const ::valhalla::RoundTripOptions&
+Options::_Internal::round_trip_options(const Options* msg) {
+  return *msg->round_trip_options_;
 }
 void Options::clear_locations() {
   locations_.Clear();
@@ -9598,6 +10344,11 @@ Options::Options(const Options& from)
     tile_options_ = new ::valhalla::TileOptions(*from.tile_options_);
   } else {
     tile_options_ = nullptr;
+  }
+  if (from._internal_has_round_trip_options()) {
+    round_trip_options_ = new ::valhalla::RoundTripOptions(*from.round_trip_options_);
+  } else {
+    round_trip_options_ = nullptr;
   }
   ::memcpy(&units_, &from.units_,
     static_cast<size_t>(reinterpret_cast<char*>(&expansion_max_distance_) -
@@ -9848,6 +10599,7 @@ inline void Options::SharedDtor() {
   if (this != internal_default_instance()) delete pbf_field_selector_;
   if (this != internal_default_instance()) delete tile_xyz_;
   if (this != internal_default_instance()) delete tile_options_;
+  if (this != internal_default_instance()) delete round_trip_options_;
   if (has_has_language()) {
     clear_has_language();
   }
@@ -10228,6 +10980,10 @@ void Options::Clear() {
     delete tile_options_;
   }
   tile_options_ = nullptr;
+  if (GetArenaForAllocation() == nullptr && round_trip_options_ != nullptr) {
+    delete round_trip_options_;
+  }
+  round_trip_options_ = nullptr;
   ::memset(&units_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&expansion_max_distance_) -
       reinterpret_cast<char*>(&units_)) + sizeof(expansion_max_distance_));
@@ -10848,6 +11604,14 @@ const char* Options::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) 
         } else
           goto handle_unusual;
         continue;
+      // .valhalla.RoundTripOptions round_trip_options = 67;
+      case 67:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
+          ptr = ctx->ParseMessage(_internal_mutable_round_trip_options(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
       // map<string, string> customLocales = 200;
       case 200:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 66)) {
@@ -11340,6 +12104,13 @@ uint8_t* Options::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteUInt32ToArray(66, this->_internal_expansion_max_distance(), target);
   }
 
+  // .valhalla.RoundTripOptions round_trip_options = 67;
+  if (this->_internal_has_round_trip_options()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(67, _Internal::round_trip_options(this),
+        _Internal::round_trip_options(this).GetCachedSize(), target, stream);
+  }
+
   // map<string, string> customLocales = 200;
   if (!this->_internal_customlocales().empty()) {
     using MapType = ::_pb::Map<std::string, std::string>;
@@ -11525,6 +12296,13 @@ size_t Options::ByteSizeLong() const {
     total_size += 2 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
         *tile_options_);
+  }
+
+  // .valhalla.RoundTripOptions round_trip_options = 67;
+  if (this->_internal_has_round_trip_options()) {
+    total_size += 2 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *round_trip_options_);
   }
 
   // .valhalla.Options.Units units = 1;
@@ -11929,6 +12707,9 @@ void Options::MergeFrom(const Options& from) {
   if (from._internal_has_tile_options()) {
     _internal_mutable_tile_options()->::valhalla::TileOptions::MergeFrom(from._internal_tile_options());
   }
+  if (from._internal_has_round_trip_options()) {
+    _internal_mutable_round_trip_options()->::valhalla::RoundTripOptions::MergeFrom(from._internal_round_trip_options());
+  }
   if (from._internal_units() != 0) {
     _internal_set_units(from._internal_units());
   }
@@ -12327,6 +13108,10 @@ Arena::CreateMaybeMessage< ::valhalla::Costing >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::valhalla::LinearFeatureCost*
 Arena::CreateMaybeMessage< ::valhalla::LinearFeatureCost >(Arena* arena) {
   return Arena::CreateMessageInternal< ::valhalla::LinearFeatureCost >(arena);
+}
+template<> PROTOBUF_NOINLINE ::valhalla::RoundTripOptions*
+Arena::CreateMaybeMessage< ::valhalla::RoundTripOptions >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::valhalla::RoundTripOptions >(arena);
 }
 template<> PROTOBUF_NOINLINE ::valhalla::Options_CostingsEntry_DoNotUse*
 Arena::CreateMaybeMessage< ::valhalla::Options_CostingsEntry_DoNotUse >(Arena* arena) {
