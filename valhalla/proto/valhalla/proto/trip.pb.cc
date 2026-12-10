@@ -405,6 +405,7 @@ PROTOBUF_CONSTEXPR TripRoute::TripRoute(
     ::_pbi::ConstantInitialized)
   : legs_()
   , matched_points_()
+  , round_trip_(nullptr)
   , confidence_score_(0)
   , raw_score_(0)
   , is_best_(false){}
@@ -417,6 +418,23 @@ struct TripRouteDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 TripRouteDefaultTypeInternal _TripRoute_default_instance_;
+PROTOBUF_CONSTEXPR RoundTripInfo::RoundTripInfo(
+    ::_pbi::ConstantInitialized)
+  : turnaround_(nullptr)
+  , length_error_(0)
+  , overlap_(0)
+  , elevation_gain_(0)
+  , elevation_loss_(0)
+  , crossings_(0u){}
+struct RoundTripInfoDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR RoundTripInfoDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~RoundTripInfoDefaultTypeInternal() {}
+  union {
+    RoundTripInfo _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 RoundTripInfoDefaultTypeInternal _RoundTripInfo_default_instance_;
 PROTOBUF_CONSTEXPR Trip::Trip(
     ::_pbi::ConstantInitialized)
   : routes_(){}
@@ -9576,8 +9594,13 @@ std::string TripRoute_MatchedPoint::GetTypeName() const {
 
 class TripRoute::_Internal {
  public:
+  static const ::valhalla::RoundTripInfo& round_trip(const TripRoute* msg);
 };
 
+const ::valhalla::RoundTripInfo&
+TripRoute::_Internal::round_trip(const TripRoute* msg) {
+  return *msg->round_trip_;
+}
 TripRoute::TripRoute(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
   : ::PROTOBUF_NAMESPACE_ID::MessageLite(arena, is_message_owned),
@@ -9591,6 +9614,11 @@ TripRoute::TripRoute(const TripRoute& from)
       legs_(from.legs_),
       matched_points_(from.matched_points_) {
   _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
+  if (from._internal_has_round_trip()) {
+    round_trip_ = new ::valhalla::RoundTripInfo(*from.round_trip_);
+  } else {
+    round_trip_ = nullptr;
+  }
   ::memcpy(&confidence_score_, &from.confidence_score_,
     static_cast<size_t>(reinterpret_cast<char*>(&is_best_) -
     reinterpret_cast<char*>(&confidence_score_)) + sizeof(is_best_));
@@ -9599,9 +9627,9 @@ TripRoute::TripRoute(const TripRoute& from)
 
 inline void TripRoute::SharedCtor() {
 ::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
-    reinterpret_cast<char*>(&confidence_score_) - reinterpret_cast<char*>(this)),
+    reinterpret_cast<char*>(&round_trip_) - reinterpret_cast<char*>(this)),
     0, static_cast<size_t>(reinterpret_cast<char*>(&is_best_) -
-    reinterpret_cast<char*>(&confidence_score_)) + sizeof(is_best_));
+    reinterpret_cast<char*>(&round_trip_)) + sizeof(is_best_));
 }
 
 TripRoute::~TripRoute() {
@@ -9615,6 +9643,7 @@ TripRoute::~TripRoute() {
 
 inline void TripRoute::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  if (this != internal_default_instance()) delete round_trip_;
 }
 
 void TripRoute::SetCachedSize(int size) const {
@@ -9629,6 +9658,10 @@ void TripRoute::Clear() {
 
   legs_.Clear();
   matched_points_.Clear();
+  if (GetArenaForAllocation() == nullptr && round_trip_ != nullptr) {
+    delete round_trip_;
+  }
+  round_trip_ = nullptr;
   ::memset(&confidence_score_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&is_best_) -
       reinterpret_cast<char*>(&confidence_score_)) + sizeof(is_best_));
@@ -9687,6 +9720,14 @@ const char* TripRoute::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx
       case 5:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 40)) {
           is_best_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .valhalla.RoundTripInfo round_trip = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 50)) {
+          ptr = ctx->ParseMessage(_internal_mutable_round_trip(), ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -9762,6 +9803,13 @@ uint8_t* TripRoute::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteBoolToArray(5, this->_internal_is_best(), target);
   }
 
+  // .valhalla.RoundTripInfo round_trip = 6;
+  if (this->_internal_has_round_trip()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(6, _Internal::round_trip(this),
+        _Internal::round_trip(this).GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = stream->WriteRaw(_internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).data(),
         static_cast<int>(_internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).size()), target);
@@ -9790,6 +9838,13 @@ size_t TripRoute::ByteSizeLong() const {
   for (const auto& msg : this->matched_points_) {
     total_size +=
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
+  // .valhalla.RoundTripInfo round_trip = 6;
+  if (this->_internal_has_round_trip()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *round_trip_);
   }
 
   // float confidence_score = 3;
@@ -9837,6 +9892,9 @@ void TripRoute::MergeFrom(const TripRoute& from) {
 
   legs_.MergeFrom(from.legs_);
   matched_points_.MergeFrom(from.matched_points_);
+  if (from._internal_has_round_trip()) {
+    _internal_mutable_round_trip()->::valhalla::RoundTripInfo::MergeFrom(from._internal_round_trip());
+  }
   static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
   float tmp_confidence_score = from._internal_confidence_score();
   uint32_t raw_confidence_score;
@@ -9876,13 +9934,375 @@ void TripRoute::InternalSwap(TripRoute* other) {
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(TripRoute, is_best_)
       + sizeof(TripRoute::is_best_)
-      - PROTOBUF_FIELD_OFFSET(TripRoute, confidence_score_)>(
-          reinterpret_cast<char*>(&confidence_score_),
-          reinterpret_cast<char*>(&other->confidence_score_));
+      - PROTOBUF_FIELD_OFFSET(TripRoute, round_trip_)>(
+          reinterpret_cast<char*>(&round_trip_),
+          reinterpret_cast<char*>(&other->round_trip_));
 }
 
 std::string TripRoute::GetTypeName() const {
   return "valhalla.TripRoute";
+}
+
+
+// ===================================================================
+
+class RoundTripInfo::_Internal {
+ public:
+  static const ::valhalla::LatLng& turnaround(const RoundTripInfo* msg);
+};
+
+const ::valhalla::LatLng&
+RoundTripInfo::_Internal::turnaround(const RoundTripInfo* msg) {
+  return *msg->turnaround_;
+}
+void RoundTripInfo::clear_turnaround() {
+  if (GetArenaForAllocation() == nullptr && turnaround_ != nullptr) {
+    delete turnaround_;
+  }
+  turnaround_ = nullptr;
+}
+RoundTripInfo::RoundTripInfo(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::MessageLite(arena, is_message_owned) {
+  SharedCtor();
+  // @@protoc_insertion_point(arena_constructor:valhalla.RoundTripInfo)
+}
+RoundTripInfo::RoundTripInfo(const RoundTripInfo& from)
+  : ::PROTOBUF_NAMESPACE_ID::MessageLite() {
+  _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
+  if (from._internal_has_turnaround()) {
+    turnaround_ = new ::valhalla::LatLng(*from.turnaround_);
+  } else {
+    turnaround_ = nullptr;
+  }
+  ::memcpy(&length_error_, &from.length_error_,
+    static_cast<size_t>(reinterpret_cast<char*>(&crossings_) -
+    reinterpret_cast<char*>(&length_error_)) + sizeof(crossings_));
+  // @@protoc_insertion_point(copy_constructor:valhalla.RoundTripInfo)
+}
+
+inline void RoundTripInfo::SharedCtor() {
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&turnaround_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&crossings_) -
+    reinterpret_cast<char*>(&turnaround_)) + sizeof(crossings_));
+}
+
+RoundTripInfo::~RoundTripInfo() {
+  // @@protoc_insertion_point(destructor:valhalla.RoundTripInfo)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<std::string>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void RoundTripInfo::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  if (this != internal_default_instance()) delete turnaround_;
+}
+
+void RoundTripInfo::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void RoundTripInfo::Clear() {
+// @@protoc_insertion_point(message_clear_start:valhalla.RoundTripInfo)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  if (GetArenaForAllocation() == nullptr && turnaround_ != nullptr) {
+    delete turnaround_;
+  }
+  turnaround_ = nullptr;
+  ::memset(&length_error_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&crossings_) -
+      reinterpret_cast<char*>(&length_error_)) + sizeof(crossings_));
+  _internal_metadata_.Clear<std::string>();
+}
+
+const char* RoundTripInfo::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // float length_error = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 13)) {
+          length_error_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // float overlap = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 21)) {
+          overlap_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // float elevation_gain = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 29)) {
+          elevation_gain_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // float elevation_loss = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 37)) {
+          elevation_loss_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint32 crossings = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 40)) {
+          crossings_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .valhalla.LatLng turnaround = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 50)) {
+          ptr = ctx->ParseMessage(_internal_mutable_turnaround(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<std::string>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* RoundTripInfo::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:valhalla.RoundTripInfo)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // float length_error = 1;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_length_error = this->_internal_length_error();
+  uint32_t raw_length_error;
+  memcpy(&raw_length_error, &tmp_length_error, sizeof(tmp_length_error));
+  if (raw_length_error != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(1, this->_internal_length_error(), target);
+  }
+
+  // float overlap = 2;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_overlap = this->_internal_overlap();
+  uint32_t raw_overlap;
+  memcpy(&raw_overlap, &tmp_overlap, sizeof(tmp_overlap));
+  if (raw_overlap != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(2, this->_internal_overlap(), target);
+  }
+
+  // float elevation_gain = 3;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_elevation_gain = this->_internal_elevation_gain();
+  uint32_t raw_elevation_gain;
+  memcpy(&raw_elevation_gain, &tmp_elevation_gain, sizeof(tmp_elevation_gain));
+  if (raw_elevation_gain != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(3, this->_internal_elevation_gain(), target);
+  }
+
+  // float elevation_loss = 4;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_elevation_loss = this->_internal_elevation_loss();
+  uint32_t raw_elevation_loss;
+  memcpy(&raw_elevation_loss, &tmp_elevation_loss, sizeof(tmp_elevation_loss));
+  if (raw_elevation_loss != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(4, this->_internal_elevation_loss(), target);
+  }
+
+  // uint32 crossings = 5;
+  if (this->_internal_crossings() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(5, this->_internal_crossings(), target);
+  }
+
+  // .valhalla.LatLng turnaround = 6;
+  if (this->_internal_has_turnaround()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(6, _Internal::turnaround(this),
+        _Internal::turnaround(this).GetCachedSize(), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = stream->WriteRaw(_internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).data(),
+        static_cast<int>(_internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).size()), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:valhalla.RoundTripInfo)
+  return target;
+}
+
+size_t RoundTripInfo::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:valhalla.RoundTripInfo)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // .valhalla.LatLng turnaround = 6;
+  if (this->_internal_has_turnaround()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *turnaround_);
+  }
+
+  // float length_error = 1;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_length_error = this->_internal_length_error();
+  uint32_t raw_length_error;
+  memcpy(&raw_length_error, &tmp_length_error, sizeof(tmp_length_error));
+  if (raw_length_error != 0) {
+    total_size += 1 + 4;
+  }
+
+  // float overlap = 2;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_overlap = this->_internal_overlap();
+  uint32_t raw_overlap;
+  memcpy(&raw_overlap, &tmp_overlap, sizeof(tmp_overlap));
+  if (raw_overlap != 0) {
+    total_size += 1 + 4;
+  }
+
+  // float elevation_gain = 3;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_elevation_gain = this->_internal_elevation_gain();
+  uint32_t raw_elevation_gain;
+  memcpy(&raw_elevation_gain, &tmp_elevation_gain, sizeof(tmp_elevation_gain));
+  if (raw_elevation_gain != 0) {
+    total_size += 1 + 4;
+  }
+
+  // float elevation_loss = 4;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_elevation_loss = this->_internal_elevation_loss();
+  uint32_t raw_elevation_loss;
+  memcpy(&raw_elevation_loss, &tmp_elevation_loss, sizeof(tmp_elevation_loss));
+  if (raw_elevation_loss != 0) {
+    total_size += 1 + 4;
+  }
+
+  // uint32 crossings = 5;
+  if (this->_internal_crossings() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_crossings());
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    total_size += _internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).size();
+  }
+  int cached_size = ::_pbi::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+void RoundTripInfo::CheckTypeAndMergeFrom(
+    const ::PROTOBUF_NAMESPACE_ID::MessageLite& from) {
+  MergeFrom(*::_pbi::DownCast<const RoundTripInfo*>(
+      &from));
+}
+
+void RoundTripInfo::MergeFrom(const RoundTripInfo& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:valhalla.RoundTripInfo)
+  GOOGLE_DCHECK_NE(&from, this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_has_turnaround()) {
+    _internal_mutable_turnaround()->::valhalla::LatLng::MergeFrom(from._internal_turnaround());
+  }
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_length_error = from._internal_length_error();
+  uint32_t raw_length_error;
+  memcpy(&raw_length_error, &tmp_length_error, sizeof(tmp_length_error));
+  if (raw_length_error != 0) {
+    _internal_set_length_error(from._internal_length_error());
+  }
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_overlap = from._internal_overlap();
+  uint32_t raw_overlap;
+  memcpy(&raw_overlap, &tmp_overlap, sizeof(tmp_overlap));
+  if (raw_overlap != 0) {
+    _internal_set_overlap(from._internal_overlap());
+  }
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_elevation_gain = from._internal_elevation_gain();
+  uint32_t raw_elevation_gain;
+  memcpy(&raw_elevation_gain, &tmp_elevation_gain, sizeof(tmp_elevation_gain));
+  if (raw_elevation_gain != 0) {
+    _internal_set_elevation_gain(from._internal_elevation_gain());
+  }
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_elevation_loss = from._internal_elevation_loss();
+  uint32_t raw_elevation_loss;
+  memcpy(&raw_elevation_loss, &tmp_elevation_loss, sizeof(tmp_elevation_loss));
+  if (raw_elevation_loss != 0) {
+    _internal_set_elevation_loss(from._internal_elevation_loss());
+  }
+  if (from._internal_crossings() != 0) {
+    _internal_set_crossings(from._internal_crossings());
+  }
+  _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
+}
+
+void RoundTripInfo::CopyFrom(const RoundTripInfo& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:valhalla.RoundTripInfo)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool RoundTripInfo::IsInitialized() const {
+  return true;
+}
+
+void RoundTripInfo::InternalSwap(RoundTripInfo* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(RoundTripInfo, crossings_)
+      + sizeof(RoundTripInfo::crossings_)
+      - PROTOBUF_FIELD_OFFSET(RoundTripInfo, turnaround_)>(
+          reinterpret_cast<char*>(&turnaround_),
+          reinterpret_cast<char*>(&other->turnaround_));
+}
+
+std::string RoundTripInfo::GetTypeName() const {
+  return "valhalla.RoundTripInfo";
 }
 
 
@@ -10139,6 +10559,10 @@ Arena::CreateMaybeMessage< ::valhalla::TripRoute_MatchedPoint >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::valhalla::TripRoute*
 Arena::CreateMaybeMessage< ::valhalla::TripRoute >(Arena* arena) {
   return Arena::CreateMessageInternal< ::valhalla::TripRoute >(arena);
+}
+template<> PROTOBUF_NOINLINE ::valhalla::RoundTripInfo*
+Arena::CreateMaybeMessage< ::valhalla::RoundTripInfo >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::valhalla::RoundTripInfo >(arena);
 }
 template<> PROTOBUF_NOINLINE ::valhalla::Trip*
 Arena::CreateMaybeMessage< ::valhalla::Trip >(Arena* arena) {
